@@ -5,7 +5,8 @@
  * Zero-dependency static site generator.
  *
  * Reads ./content.json (resolved relative to this script, not the caller's
- * cwd) and writes the complete ./index.html. Deterministic and idempotent:
+ * cwd) and writes one page per language: ./index.html for the default
+ * language and ./<lang>/index.html for the rest. Deterministic and idempotent:
  * running this twice against the same content.json produces byte-identical
  * output. The generated HTML is written already in the exact shape Prettier
  * expects (see site/.prettierrc.json), so `pnpm run lint` passes on the
@@ -21,7 +22,7 @@ const fs = require("fs");
 const path = require("path");
 
 const CONTENT_PATH = path.join(__dirname, "content.json");
-const OUTPUT_PATH = path.join(__dirname, "index.html");
+const SECTION_IDS = ["services", "process", "case", "about", "faq"];
 
 /** HTML-escape a value before interpolating it into markup. */
 function esc(value) {
@@ -42,47 +43,62 @@ function indent(block, n) {
     .join("\n");
 }
 
-function mailto(contact) {
-  const subject = encodeURIComponent("Proyecto para The Solid Chain");
-  return `mailto:${contact.email}?subject=${subject}`;
+function mailto(email, subject) {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
 
-function renderNav(nav, contact) {
-  const links = nav
+/** Relative href from page `lang` to the page of `target`. */
+function langHref(shared, lang, target) {
+  const root = lang === shared.defaultLang ? "" : "../";
+  if (target === shared.defaultLang) return root || "./";
+  return `${root}${target}/`;
+}
+
+function renderHeader(t, shared, lang, root) {
+  const links = t.nav
     .map(
-      (item) => `<li><a href="${esc(item.href)}">${esc(item.label)}</a></li>`,
+      (label, i) => `<li><a href="#${SECTION_IDS[i]}">${esc(label)}</a></li>`,
     )
+    .join("\n");
+  const langs = shared.languages
+    .map((code) => {
+      const current = code === lang ? ` aria-current="page"` : "";
+      return `<a href="${langHref(shared, lang, code)}" hreflang="${code}" lang="${code}" title="${esc(shared.i18nNames[code])}"${current}>${code.toUpperCase()}</a>`;
+    })
     .join("\n");
   return `<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top"><img src="assets/tsc-logo-dark.svg" alt="" width="40" height="40" /><span>The Solid Chain</span></a>
-    <nav aria-label="Principal">
+    <a class="brand" href="#top"><img src="${root}assets/tsc-logo-dark.svg" alt="" width="40" height="40" /><span>The Solid Chain</span></a>
+    <nav class="main-nav" aria-label="Menu">
       <ul>
 ${indent(links, 8)}
       </ul>
     </nav>
-    <a class="btn btn-small" href="#contacto">${esc(contact.cta)}</a>
+    <nav class="langs" aria-label="Language">
+${indent(langs, 6)}
+    </nav>
+    <a class="btn btn-small" href="#contact">${esc(t.contact.cta)}</a>
   </div>
 </header>`;
 }
 
-function renderHero(hero, trust) {
-  const tiles = trust
+function renderHero(t) {
+  const tiles = t.trust
     .map(
-      (t) => `<li>
-  <span class="n">${esc(t.n)}</span>
-  <span class="l">${esc(t.l)}</span>
+      (x) => `<li>
+  <span class="n">${esc(x.n)}</span>
+  <span class="l">${esc(x.l)}</span>
 </li>`,
     )
     .join("\n");
   return `<section class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">${esc(hero.eyebrow)}</p>
-    <h1>${esc(hero.title)}</h1>
-    <p class="lead">${esc(hero.lead)}</p>
+    <p class="eyebrow">${esc(t.hero.eyebrow)}</p>
+    <h1>${esc(t.hero.title)}</h1>
+    <p class="lead">${esc(t.hero.lead)}</p>
     <p class="actions">
-      <a class="btn" href="#contacto">${esc(hero.cta)}</a>
-      <a class="btn btn-ghost" href="${esc(hero.secondary.href)}">${esc(hero.secondary.label)}</a>
+      <a class="btn" href="#contact">${esc(t.hero.cta)}</a>
+      <a class="btn btn-ghost" href="#services">${esc(t.hero.secondary)}</a>
     </p>
     <ul class="trust">
 ${indent(tiles, 6)}
@@ -99,18 +115,26 @@ function sectionHead(title, intro) {
 function renderServices(services) {
   const cards = services.items
     .map(
-      (s) => `<article class="card">
-  <span class="num">${esc(s.icon)}</span>
+      (s, i) => `<article class="card">
+  <span class="num">0${i + 1}</span>
   <h3>${esc(s.title)}</h3>
   <p>${esc(s.text)}</p>
 </article>`,
     )
     .join("\n");
-  return `<section class="section" id="servicios">
+  const h = services.highlight;
+  return `<section class="section" id="services">
   <div class="wrap">
 ${indent(sectionHead(services.title, services.intro), 4)}
     <div class="cards">
 ${indent(cards, 6)}
+    </div>
+    <div class="highlight">
+      <div>
+        <h3>${esc(h.title)}</h3>
+        <p>${esc(h.text)}</p>
+      </div>
+      <p class="example">${esc(h.example)}</p>
     </div>
   </div>
 </section>`;
@@ -125,7 +149,7 @@ function renderProcess(proc) {
 </li>`,
     )
     .join("\n");
-  return `<section class="section section-alt" id="proceso">
+  return `<section class="section section-alt" id="process">
   <div class="wrap">
 ${indent(sectionHead(proc.title, proc.intro), 4)}
     <ol class="steps">
@@ -135,43 +159,52 @@ ${indent(steps, 6)}
 </section>`;
 }
 
-function renderProjects(projects) {
-  const cards = projects.items
-    .map((p) => {
-      const name = p.url
-        ? `<a href="${esc(p.url)}">${esc(p.name)}</a>`
-        : esc(p.name);
-      return `<article class="card project">
-  <p class="sector">${esc(p.sector)}<span class="status">${esc(p.status)}</span></p>
-  <h3>${name}</h3>
-  <p>${esc(p.text)}</p>
-</article>`;
-    })
-    .join("\n");
-  return `<section class="section" id="proyectos">
+function renderCaseColumn(cls, title, items) {
+  const lis = items.map((x) => `<li>${esc(x)}</li>`).join("\n");
+  return `<div class="case-col ${cls}">
+  <h3>${esc(title)}</h3>
+  <ul>
+${indent(lis, 4)}
+  </ul>
+</div>`;
+}
+
+function renderCase(c) {
+  const cols = [
+    renderCaseColumn("problem", c.problemTitle, c.problem),
+    renderCaseColumn("solution", c.solutionTitle, c.solution),
+    renderCaseColumn("result", c.resultTitle, c.result),
+  ].join("\n");
+  return `<section class="section" id="case">
   <div class="wrap">
-${indent(sectionHead(projects.title, projects.intro), 4)}
-    <div class="cards cards-2">
-${indent(cards, 6)}
+${indent(sectionHead(c.title, c.intro), 4)}
+    <div class="case">
+${indent(cols, 6)}
+    </div>
+    <div class="next">
+      <div>
+        <h3>${esc(c.nextTitle)}</h3>
+        <p>${esc(c.nextText)}</p>
+      </div>
+      <a class="btn" href="#contact">${esc(c.nextCta)}</a>
     </div>
   </div>
 </section>`;
 }
 
-function renderAbout(about) {
-  const paras = about.text.map((t) => `<p>${esc(t)}</p>`).join("\n");
-  const f = about.founder;
-  return `<section class="section section-dark" id="nosotros">
+function renderAbout(about, shared, root) {
+  const paras = about.text.map((x) => `<p>${esc(x)}</p>`).join("\n");
+  return `<section class="section section-dark" id="about">
   <div class="wrap about">
     <div>
       <h2>${esc(about.title)}</h2>
 ${indent(paras, 6)}
     </div>
     <aside class="founder">
-      <img src="assets/tsc-logo.svg" alt="" width="72" height="72" />
-      <p class="founder-name">${esc(f.name)}</p>
-      <p class="founder-role">${esc(f.role)}</p>
-      <a href="${esc(f.url)}">${esc(f.label)} →</a>
+      <img src="${root}assets/tsc-logo.svg" alt="" width="72" height="72" />
+      <p class="founder-name">${esc(shared.founder.name)}</p>
+      <p class="founder-role">${esc(about.founderRole)}</p>
+      <a href="${esc(shared.founder.url)}">${esc(about.founderLabel)} →</a>
     </aside>
   </div>
 </section>`;
@@ -186,7 +219,7 @@ function renderFaq(faq) {
 </details>`,
     )
     .join("\n");
-  return `<section class="section" id="preguntas">
+  return `<section class="section" id="faq">
   <div class="wrap narrow">
     <h2>${esc(faq.title)}</h2>
 ${indent(items, 4)}
@@ -194,26 +227,26 @@ ${indent(items, 4)}
 </section>`;
 }
 
-function renderContact(contact) {
-  return `<section class="section contact" id="contacto">
+function renderContact(contact, shared) {
+  return `<section class="section contact" id="contact">
   <div class="wrap narrow">
     <h2>${esc(contact.title)}</h2>
     <p class="intro">${esc(contact.text)}</p>
     <p class="actions">
-      <a class="btn" href="${esc(mailto(contact))}">${esc(contact.cta)}</a>
+      <a class="btn" href="${esc(mailto(shared.email, contact.subject))}">${esc(contact.cta)}</a>
     </p>
-    <p class="email"><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></p>
+    <p class="email"><a href="mailto:${esc(shared.email)}">${esc(shared.email)}</a></p>
   </div>
 </section>`;
 }
 
-function renderFooter(footer, socials) {
-  const links = socials
+function renderFooter(t, shared) {
+  const links = shared.socials
     .map((s) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`)
     .join("\n");
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>© ${esc(footer.year)} ${esc(footer.text)} · ${esc(footer.founder)} <a href="${esc(footer.founderUrl)}">${esc(footer.founderName)}</a></p>
+    <p>© ${esc(shared.year)} The Solid Chain · ${esc(t.footer.founder)} <a href="${esc(shared.founder.url)}">${esc(shared.founder.name)}</a></p>
     <p class="social">
 ${indent(links, 6)}
     </p>
@@ -221,39 +254,59 @@ ${indent(links, 6)}
 </footer>`;
 }
 
-function render(content) {
-  const { meta } = content;
+function pageUrl(shared, code) {
+  return code === shared.defaultLang
+    ? `${shared.site}/`
+    : `${shared.site}/${code}/`;
+}
+
+function render(content, lang) {
+  const { shared } = content;
+  const t = content.i18n[lang];
+  t.case.nextCta = t.hero.cta;
+  const root = lang === shared.defaultLang ? "" : "../";
+  const alternates = shared.languages
+    .map(
+      (code) =>
+        `<link rel="alternate" hreflang="${code}" href="${pageUrl(shared, code)}" />`,
+    )
+    .concat([
+      `<link rel="alternate" hreflang="x-default" href="${pageUrl(shared, shared.defaultLang)}" />`,
+    ])
+    .join("\n");
   const body = [
-    renderNav(content.nav, content.contact),
+    renderHeader(t, shared, lang, root),
     `<main>`,
     indent(
       [
-        renderHero(content.hero, content.trust),
-        renderServices(content.services),
-        renderProcess(content.process),
-        renderProjects(content.projects),
-        renderAbout(content.about),
-        renderFaq(content.faq),
-        renderContact(content.contact),
+        renderHero(t),
+        renderServices(t.services),
+        renderProcess(t.process),
+        renderCase(t.case),
+        renderAbout(t.about, shared, root),
+        renderFaq(t.faq),
+        renderContact(t.contact, shared),
       ].join("\n"),
       2,
     ),
     `</main>`,
-    renderFooter(content.footer, content.socials),
+    renderFooter(t, shared),
   ].join("\n");
   return `<!doctype html>
-<html lang="${esc(meta.lang)}">
+<html lang="${esc(lang)}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="${esc(meta.description)}" />
-    <title>${esc(meta.title)}</title>
-    <link rel="icon" href="favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="tsc-favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css" />
+    <meta name="description" content="${esc(t.meta.description)}" />
+    <title>${esc(t.meta.title)}</title>
+    <link rel="canonical" href="${pageUrl(shared, lang)}" />
+${indent(alternates, 4)}
+    <link rel="icon" href="${root}favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="${root}tsc-favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="${root}favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="${root}favicon-16.png" />
+    <link rel="apple-touch-icon" href="${root}apple-touch-icon.png" />
+    <link rel="stylesheet" href="${root}styles.css" />
   </head>
   <body>
 ${indent(body, 4)}
@@ -264,7 +317,18 @@ ${indent(body, 4)}
 
 function main() {
   const content = JSON.parse(fs.readFileSync(CONTENT_PATH, "utf8"));
-  fs.writeFileSync(OUTPUT_PATH, render(content));
+  content.shared.i18nNames = {};
+  for (const code of content.shared.languages) {
+    content.shared.i18nNames[code] = content.i18n[code].langName;
+  }
+  for (const lang of content.shared.languages) {
+    const dir =
+      lang === content.shared.defaultLang
+        ? __dirname
+        : path.join(__dirname, lang);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), render(content, lang));
+  }
 }
 
 main();

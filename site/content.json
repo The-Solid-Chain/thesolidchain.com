@@ -1,146 +1,478 @@
 {
-  "meta": {
-    "lang": "es",
-    "title": "The Solid Chain · Software a medida para pymes",
-    "description": "The Solid Chain es una consultora de software para pymes: desarrollo a medida, automatización de procesos, IA aplicada y dirección técnica externa, con más de 20 años de experiencia en sistemas exigentes."
-  },
-  "nav": [
-    { "label": "Servicios", "href": "#servicios" },
-    { "label": "Cómo trabajamos", "href": "#proceso" },
-    { "label": "Proyectos", "href": "#proyectos" },
-    { "label": "Quiénes somos", "href": "#nosotros" },
-    { "label": "Preguntas", "href": "#preguntas" }
-  ],
-  "hero": {
-    "eyebrow": "Consultoría de software para pymes",
-    "title": "Tecnología que trabaja para tu negocio, no al revés.",
-    "lead": "Te ayudamos a quitarte de encima tareas repetitivas, a construir el software que tu empresa necesita y a tomar buenas decisiones técnicas. Sin jerga, con presupuestos claros y hablando siempre con quien escribe el código.",
-    "cta": "Cuéntanos tu proyecto",
-    "secondary": { "label": "Ver servicios", "href": "#servicios" }
-  },
-  "trust": [
-    { "n": "20+", "l": "años construyendo software exigente" },
-    { "n": "1", "l": "interlocutor técnico, de principio a fin" },
-    { "n": "100%", "l": "del código y los datos, tuyos" },
-    { "n": "30 min", "l": "de primera llamada sin compromiso" }
-  ],
-  "services": {
-    "title": "Qué hacemos",
-    "intro": "Empezamos por entender tu negocio. La tecnología viene después, y solo la que haga falta.",
-    "items": [
-      {
-        "icon": "01",
-        "title": "Software a medida",
-        "text": "Aplicaciones web y herramientas internas hechas para cómo trabaja tu equipo: gestión de pedidos, clientes, inventario o lo que tu negocio necesite."
-      },
-      {
-        "icon": "02",
-        "title": "Automatización de procesos",
-        "text": "Conectamos las herramientas que ya usas y eliminamos el copiar y pegar entre hojas de cálculo, correos y programas. Menos errores, más horas libres."
-      },
-      {
-        "icon": "03",
-        "title": "IA aplicada con criterio",
-        "text": "Asistentes, lectura automática de documentos y facturas, respuestas a clientes. Solo donde aporta, con tus datos protegidos."
-      },
-      {
-        "icon": "04",
-        "title": "Dirección técnica externa",
-        "text": "Un CTO a tiempo parcial: revisamos presupuestos de otros proveedores, auditamos lo que ya tienes y trazamos un plan tecnológico realista."
-      }
-    ]
-  },
-  "process": {
-    "title": "Cómo trabajamos",
-    "intro": "Un proceso sencillo y transparente, para que sepas en todo momento qué se está haciendo y cuánto cuesta.",
-    "steps": [
-      {
-        "title": "Diagnóstico",
-        "text": "Una primera llamada gratuita para entender tu negocio, el problema y qué resultado esperas."
-      },
-      {
-        "title": "Propuesta",
-        "text": "Alcance, plazos y precio por escrito, dividido en fases. Sin letra pequeña."
-      },
-      {
-        "title": "Desarrollo por entregas",
-        "text": "Ves avances reales cada dos semanas y decides sobre la marcha. Nada de cajas negras."
-      },
-      {
-        "title": "Puesta en marcha y soporte",
-        "text": "Formamos a tu equipo, documentamos todo y seguimos a tu lado cuando lo necesites."
-      }
-    ]
-  },
-  "projects": {
-    "title": "Proyectos",
-    "intro": "Algunas de las empresas con las que trabajamos.",
-    "items": [
-      {
-        "name": "Kadion",
-        "sector": "Cliente",
-        "text": "Proyecto en curso. Muy pronto contaremos aquí el reto, lo que construimos y los resultados.",
-        "url": "",
-        "status": "en curso"
-      },
-      {
-        "name": "Tu empresa",
-        "sector": "Próximo proyecto",
-        "text": "¿Tienes un proceso que se come horas cada semana o una idea que no sabes cómo aterrizar? Hablemos.",
-        "url": "#contacto",
-        "status": "disponible"
-      }
-    ]
-  },
-  "about": {
-    "title": "Quiénes somos",
-    "text": [
-      "The Solid Chain es una consultora de software fundada por Roberto Cano, ingeniero informático con más de 20 años de experiencia en sistemas donde fallar no es una opción: radar de vigilancia aérea, streaming y protección de contenidos, videojuegos con millones de usuarios y tecnología financiera.",
-      "Esa experiencia la ponemos ahora al servicio de pymes que quieren usar la tecnología con sentido común: soluciones sólidas, mantenibles y a la medida de cada negocio."
-    ],
+  "shared": {
+    "site": "https://thesolidchain.com",
+    "defaultLang": "es",
+    "languages": ["es", "ca", "en"],
+    "email": "info@thesolidchain.com",
     "founder": {
       "name": "Roberto Cano",
-      "role": "Fundador",
-      "url": "https://robertocano.es",
-      "label": "Conoce a Roberto en robertocano.es"
-    }
-  },
-  "faq": {
-    "title": "Preguntas frecuentes",
-    "items": [
+      "url": "https://robertocano.es"
+    },
+    "socials": [
       {
-        "q": "¿Cuánto cuesta un proyecto?",
-        "a": "Depende del alcance, pero siempre recibes un presupuesto cerrado por fases antes de empezar. Puedes parar al final de cualquier fase."
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/robertocano"
       },
       {
-        "q": "No sé exactamente lo que necesito. ¿Podéis ayudarme?",
-        "a": "Para eso está la primera llamada. Nos cuentas cómo trabajáis hoy y te decimos qué merece la pena automatizar o construir, y qué no."
-      },
-      {
-        "q": "¿De quién es el software cuando terminamos?",
-        "a": "Tuyo. El código, los datos y las cuentas de los servicios quedan a nombre de tu empresa."
-      },
-      {
-        "q": "¿Trabajáis en remoto?",
-        "a": "Sí, trabajamos en remoto desde España, con reuniones por videollamada y visitas presenciales cuando el proyecto lo pide."
+        "label": "GitHub",
+        "url": "https://github.com/The-Solid-Chain"
       }
-    ]
+    ],
+    "year": 2026
   },
-  "contact": {
-    "title": "Hablemos de tu proyecto",
-    "text": "Escríbenos contando brevemente tu empresa y qué te gustaría mejorar. Te respondemos en menos de 48 horas laborables.",
-    "email": "roberto.cano@thesolidchain.com",
-    "cta": "Escríbenos"
-  },
-  "socials": [
-    { "label": "LinkedIn", "url": "https://linkedin.com/in/robertocano" },
-    { "label": "GitHub", "url": "https://github.com/The-Solid-Chain" }
-  ],
-  "footer": {
-    "year": 2026,
-    "text": "The Solid Chain",
-    "founder": "Fundada por",
-    "founderName": "Roberto Cano",
-    "founderUrl": "https://robertocano.es"
+  "i18n": {
+    "es": {
+      "langName": "Español",
+      "meta": {
+        "title": "The Solid Chain · Consultoría de procesos con IA para pymes",
+        "description": "The Solid Chain ayuda a pymes a mejorar su embudo de ventas, consolidar su información y gestionar clientes y precios de forma inteligente, con datos e IA."
+      },
+      "nav": [
+        "Servicios",
+        "Cómo trabajamos",
+        "Caso real",
+        "Quiénes somos",
+        "Preguntas"
+      ],
+      "hero": {
+        "eyebrow": "Consultoría de procesos con IA para pymes",
+        "title": "Vende más y decide mejor con tus propios datos.",
+        "lead": "Ayudamos a pymes a mejorar sus procesos comerciales con datos e inteligencia artificial: que ningún cliente se quede olvidado, que tu equipo dé precio al momento y que dirección tenga respuestas sin esperar a un informe.",
+        "cta": "Cuéntanos tu caso",
+        "secondary": "Ver servicios"
+      },
+      "trust": [
+        {
+          "n": "20+",
+          "l": "años construyendo software exigente"
+        },
+        {
+          "n": "IA",
+          "l": "con datos pseudoanonimizados"
+        },
+        {
+          "n": "1",
+          "l": "interlocutor técnico, de principio a fin"
+        },
+        {
+          "n": "30 min",
+          "l": "de primera llamada sin compromiso"
+        }
+      ],
+      "services": {
+        "title": "Qué hacemos",
+        "intro": "Mejoramos los procesos que más pesan en una pyme. Empezamos por entender cómo trabajáis hoy y solo añadimos la tecnología que haga falta.",
+        "items": [
+          {
+            "title": "Embudo de ventas",
+            "text": "Seguimiento de cada oportunidad de principio a fin: recordatorios, resumen de cada conversación y avisos cuando un cliente lleva demasiado tiempo sin noticias. Nadie se queda por el camino."
+          },
+          {
+            "title": "Captura y consolidación de información",
+            "text": "Reunimos en una única fuente fiable los datos repartidos entre correos, hojas de cálculo, CRM y ERP, y los procesamos con IA de forma pseudoanónima."
+          },
+          {
+            "title": "Gestión inteligente de clientes",
+            "text": "Una ficha viva de cada cliente con su historial, sus necesidades y su potencial. Tu equipo sabe con quién hablar, cuándo y de qué."
+          },
+          {
+            "title": "Gestión inteligente de precios",
+            "text": "Tu equipo comercial calcula el precio final al momento, con tus reglas, márgenes y condiciones, sin esperar a que marketing o dirección respondan."
+          }
+        ],
+        "highlight": {
+          "title": "Y para dirección, un asistente con IA",
+          "text": "Pregunta a tus datos en lenguaje natural y obtén la respuesta en segundos, sin pedir informes a nadie.",
+          "example": "«¿Qué clientes han reducido sus pedidos este trimestre y quién los lleva?»"
+        }
+      },
+      "process": {
+        "title": "Cómo trabajamos",
+        "intro": "Un proceso sencillo y transparente, para que sepas en todo momento qué se está haciendo y cuánto cuesta.",
+        "steps": [
+          {
+            "title": "Diagnóstico",
+            "text": "Una primera llamada gratuita para entender tu negocio, tus procesos y qué resultado esperas."
+          },
+          {
+            "title": "Propuesta",
+            "text": "Alcance, plazos y precio por escrito, dividido en fases. Sin letra pequeña."
+          },
+          {
+            "title": "Piloto y entregas",
+            "text": "Empezamos por lo que más impacto tiene y ves avances reales cada pocas semanas."
+          },
+          {
+            "title": "Puesta en marcha y soporte",
+            "text": "Formamos a tu equipo, documentamos todo y seguimos a tu lado cuando lo necesites."
+          }
+        ]
+      },
+      "case": {
+        "title": "Caso real",
+        "intro": "Una pyme con equipo comercial propio. Mantenemos su nombre en confidencialidad.",
+        "problemTitle": "El problema",
+        "problem": [
+          "Los comerciales perdían el hilo de algunos clientes y no recordaban bien lo hablado en cada conversación.",
+          "Para dar un precio final siempre tenían que pedirlo a marketing, y la venta se quedaba esperando."
+        ],
+        "solutionTitle": "Lo que hicimos",
+        "solution": [
+          "Recopilamos todos los datos comerciales en un único sitio y los procesamos con IA de forma pseudoanónima.",
+          "Seguimiento de cada cliente con el resumen de cada conversación siempre a mano.",
+          "Cálculo del precio final al momento, por el propio comercial.",
+          "Un chat con IA para que el CEO consulte datos avanzados sin depender de nadie."
+        ],
+        "resultTitle": "El resultado",
+        "result": [
+          "Ningún cliente se queda olvidado: el sistema avisa a tiempo.",
+          "Precios en el momento, sin idas y venidas con marketing.",
+          "Dirección con respuestas en segundos."
+        ],
+        "nextTitle": "¿Tu empresa es la siguiente?",
+        "nextText": "Si tu equipo comercial pierde tiempo buscando datos, esperando precios o recordando conversaciones, hablemos."
+      },
+      "about": {
+        "title": "Quiénes somos",
+        "text": [
+          "The Solid Chain es una consultora fundada por Roberto Cano, ingeniero informático con más de 20 años de experiencia en sistemas donde fallar no es una opción: radar de vigilancia aérea, streaming y protección de contenidos, videojuegos con millones de usuarios y tecnología financiera.",
+          "Esa experiencia la ponemos ahora al servicio de pymes que quieren usar sus datos y la IA con sentido común: soluciones sólidas, que respetan la privacidad y se adaptan a cada negocio."
+        ],
+        "founderRole": "Fundador",
+        "founderLabel": "Conoce a Roberto en robertocano.es"
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "items": [
+          {
+            "q": "¿Cuánto cuesta un proyecto?",
+            "a": "Depende del alcance, pero siempre recibes un presupuesto cerrado por fases antes de empezar. Puedes parar al final de cualquier fase."
+          },
+          {
+            "q": "No sé exactamente lo que necesito. ¿Podéis ayudarme?",
+            "a": "Para eso está la primera llamada. Nos cuentas cómo trabajáis hoy y te decimos qué merece la pena mejorar, y qué no."
+          },
+          {
+            "q": "¿Qué pasa con la privacidad de mis datos?",
+            "a": "Procesamos la información de forma pseudoanónima: la IA trabaja sin identificar a las personas, y los datos son siempre de tu empresa."
+          },
+          {
+            "q": "¿Tengo que cambiar las herramientas que ya uso?",
+            "a": "No necesariamente. Siempre que se puede, nos conectamos a lo que ya tienes: CRM, ERP, hojas de cálculo o correo."
+          },
+          {
+            "q": "¿Trabajáis en remoto?",
+            "a": "Sí, trabajamos en remoto desde España, con reuniones por videollamada y visitas presenciales cuando el proyecto lo pide."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Hablemos de tu empresa",
+        "text": "Escríbenos contando brevemente a qué te dedicas y qué te gustaría mejorar. Te respondemos en menos de 48 horas laborables.",
+        "cta": "Escríbenos",
+        "subject": "Quiero mejorar los procesos de mi empresa"
+      },
+      "footer": {
+        "founder": "Fundada por"
+      }
+    },
+    "ca": {
+      "langName": "Català",
+      "meta": {
+        "title": "The Solid Chain · Consultoria de processos amb IA per a pimes",
+        "description": "The Solid Chain ajuda les pimes a millorar el seu embut de vendes, consolidar la informació i gestionar clients i preus de manera intel·ligent, amb dades i IA."
+      },
+      "nav": ["Serveis", "Com treballem", "Cas real", "Qui som", "Preguntes"],
+      "hero": {
+        "eyebrow": "Consultoria de processos amb IA per a pimes",
+        "title": "Ven més i decideix millor amb les teves pròpies dades.",
+        "lead": "Ajudem les pimes a millorar els seus processos comercials amb dades i intel·ligència artificial: que cap client quedi oblidat, que el teu equip doni preu a l'instant i que la direcció tingui respostes sense esperar cap informe.",
+        "cta": "Explica'ns el teu cas",
+        "secondary": "Veure serveis"
+      },
+      "trust": [
+        {
+          "n": "20+",
+          "l": "anys construint programari exigent"
+        },
+        {
+          "n": "IA",
+          "l": "amb dades pseudoanonimitzades"
+        },
+        {
+          "n": "1",
+          "l": "interlocutor tècnic, de principi a fi"
+        },
+        {
+          "n": "30 min",
+          "l": "de primera trucada sense compromís"
+        }
+      ],
+      "services": {
+        "title": "Què fem",
+        "intro": "Millorem els processos que més pesen en una pime. Comencem per entendre com treballeu avui i només hi afegim la tecnologia que calgui.",
+        "items": [
+          {
+            "title": "Embut de vendes",
+            "text": "Seguiment de cada oportunitat de principi a fi: recordatoris, resum de cada conversa i avisos quan un client fa massa temps que no en sap res. Ningú es queda pel camí."
+          },
+          {
+            "title": "Captura i consolidació d'informació",
+            "text": "Reunim en una única font fiable les dades repartides entre correus, fulls de càlcul, CRM i ERP, i les processem amb IA de manera pseudoanònima."
+          },
+          {
+            "title": "Gestió intel·ligent de clients",
+            "text": "Una fitxa viva de cada client amb el seu historial, les seves necessitats i el seu potencial. El teu equip sap amb qui parlar, quan i de què."
+          },
+          {
+            "title": "Gestió intel·ligent de preus",
+            "text": "El teu equip comercial calcula el preu final a l'instant, amb les teves regles, marges i condicions, sense esperar que màrqueting o direcció responguin."
+          }
+        ],
+        "highlight": {
+          "title": "I per a la direcció, un assistent amb IA",
+          "text": "Pregunta a les teves dades en llenguatge natural i obtén la resposta en segons, sense demanar informes a ningú.",
+          "example": "«Quins clients han reduït les comandes aquest trimestre i qui els porta?»"
+        }
+      },
+      "process": {
+        "title": "Com treballem",
+        "intro": "Un procés senzill i transparent, perquè sàpigues en tot moment què s'està fent i quant costa.",
+        "steps": [
+          {
+            "title": "Diagnòstic",
+            "text": "Una primera trucada gratuïta per entendre el teu negoci, els teus processos i quin resultat esperes."
+          },
+          {
+            "title": "Proposta",
+            "text": "Abast, terminis i preu per escrit, dividit en fases. Sense lletra petita."
+          },
+          {
+            "title": "Pilot i lliuraments",
+            "text": "Comencem pel que té més impacte i veus avenços reals cada poques setmanes."
+          },
+          {
+            "title": "Posada en marxa i suport",
+            "text": "Formem el teu equip, ho documentem tot i continuem al teu costat quan ho necessitis."
+          }
+        ]
+      },
+      "case": {
+        "title": "Cas real",
+        "intro": "Una pime amb equip comercial propi. En mantenim el nom en confidencialitat.",
+        "problemTitle": "El problema",
+        "problem": [
+          "Els comercials perdien el fil d'alguns clients i no recordaven bé el que s'havia parlat a cada conversa.",
+          "Per donar un preu final sempre l'havien de demanar a màrqueting, i la venda es quedava esperant."
+        ],
+        "solutionTitle": "El que vam fer",
+        "solution": [
+          "Vam recopilar totes les dades comercials en un únic lloc i les vam processar amb IA de manera pseudoanònima.",
+          "Seguiment de cada client amb el resum de cada conversa sempre a mà.",
+          "Càlcul del preu final a l'instant, pel mateix comercial.",
+          "Un xat amb IA perquè el CEO consulti dades avançades sense dependre de ningú."
+        ],
+        "resultTitle": "El resultat",
+        "result": [
+          "Cap client queda oblidat: el sistema avisa a temps.",
+          "Preus a l'instant, sense anades i vingudes amb màrqueting.",
+          "Direcció amb respostes en segons."
+        ],
+        "nextTitle": "La teva empresa és la següent?",
+        "nextText": "Si el teu equip comercial perd temps buscant dades, esperant preus o recordant converses, parlem-ne."
+      },
+      "about": {
+        "title": "Qui som",
+        "text": [
+          "The Solid Chain és una consultora fundada per Roberto Cano, enginyer informàtic amb més de 20 anys d'experiència en sistemes on fallar no és una opció: radar de vigilància aèria, streaming i protecció de continguts, videojocs amb milions d'usuaris i tecnologia financera.",
+          "Ara posem aquesta experiència al servei de pimes que volen fer servir les seves dades i la IA amb sentit comú: solucions sòlides, que respecten la privacitat i s'adapten a cada negoci."
+        ],
+        "founderRole": "Fundador",
+        "founderLabel": "Coneix en Roberto a robertocano.es"
+      },
+      "faq": {
+        "title": "Preguntes freqüents",
+        "items": [
+          {
+            "q": "Quant costa un projecte?",
+            "a": "Depèn de l'abast, però sempre reps un pressupost tancat per fases abans de començar. Pots aturar-te al final de qualsevol fase."
+          },
+          {
+            "q": "No sé exactament què necessito. Em podeu ajudar?",
+            "a": "Per això serveix la primera trucada. Ens expliques com treballeu avui i et diem què val la pena millorar, i què no."
+          },
+          {
+            "q": "Què passa amb la privacitat de les meves dades?",
+            "a": "Processem la informació de manera pseudoanònima: la IA treballa sense identificar les persones, i les dades són sempre de la teva empresa."
+          },
+          {
+            "q": "He de canviar les eines que ja faig servir?",
+            "a": "No necessàriament. Sempre que es pot, ens connectem al que ja tens: CRM, ERP, fulls de càlcul o correu."
+          },
+          {
+            "q": "Treballeu en remot?",
+            "a": "Sí, treballem en remot des d'Espanya, amb reunions per videotrucada i visites presencials quan el projecte ho demana."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Parlem de la teva empresa",
+        "text": "Escriu-nos explicant breument a què et dediques i què t'agradaria millorar. Et responem en menys de 48 hores laborables.",
+        "cta": "Escriu-nos",
+        "subject": "Vull millorar els processos de la meva empresa"
+      },
+      "footer": {
+        "founder": "Fundada per"
+      }
+    },
+    "en": {
+      "langName": "English",
+      "meta": {
+        "title": "The Solid Chain · AI-driven process consulting for SMEs",
+        "description": "The Solid Chain helps small and mid-sized businesses improve their sales funnel, consolidate their data and manage customers and pricing intelligently, with data and AI."
+      },
+      "nav": ["Services", "How we work", "Case study", "About", "FAQ"],
+      "hero": {
+        "eyebrow": "AI-driven process consulting for SMEs",
+        "title": "Sell more and decide better with your own data.",
+        "lead": "We help small and mid-sized businesses improve their sales processes with data and artificial intelligence: no customer falls through the cracks, your team quotes prices on the spot, and management gets answers without waiting for a report.",
+        "cta": "Tell us about your business",
+        "secondary": "See services"
+      },
+      "trust": [
+        {
+          "n": "20+",
+          "l": "years building demanding software"
+        },
+        {
+          "n": "AI",
+          "l": "on pseudonymised data"
+        },
+        {
+          "n": "1",
+          "l": "technical point of contact, start to finish"
+        },
+        {
+          "n": "30 min",
+          "l": "free first call, no strings attached"
+        }
+      ],
+      "services": {
+        "title": "What we do",
+        "intro": "We improve the processes that weigh most on a small business. We start by understanding how you work today, and only add the technology you actually need.",
+        "items": [
+          {
+            "title": "Sales funnel",
+            "text": "Every opportunity tracked end to end: reminders, a summary of every conversation and alerts when a customer has gone quiet for too long. Nobody gets left behind."
+          },
+          {
+            "title": "Data capture and consolidation",
+            "text": "We bring the data scattered across emails, spreadsheets, CRM and ERP into a single reliable source, and process it with AI in a pseudonymised way."
+          },
+          {
+            "title": "Smart customer management",
+            "text": "A living profile for every customer, with their history, needs and potential. Your team knows who to talk to, when, and about what."
+          },
+          {
+            "title": "Smart pricing",
+            "text": "Your sales team works out the final price on the spot, using your rules, margins and terms, without waiting for marketing or management to reply."
+          }
+        ],
+        "highlight": {
+          "title": "And for management, an AI assistant",
+          "text": "Ask your data questions in plain language and get the answer in seconds, without asking anyone for a report.",
+          "example": "“Which customers have cut their orders this quarter, and who manages them?”"
+        }
+      },
+      "process": {
+        "title": "How we work",
+        "intro": "A simple, transparent process, so you always know what is being done and what it costs.",
+        "steps": [
+          {
+            "title": "Diagnosis",
+            "text": "A free first call to understand your business, your processes and the outcome you expect."
+          },
+          {
+            "title": "Proposal",
+            "text": "Scope, timeline and price in writing, split into phases. No small print."
+          },
+          {
+            "title": "Pilot and deliveries",
+            "text": "We start with what has the most impact, and you see real progress every few weeks."
+          },
+          {
+            "title": "Launch and support",
+            "text": "We train your team, document everything and stay by your side whenever you need us."
+          }
+        ]
+      },
+      "case": {
+        "title": "Case study",
+        "intro": "A small business with its own sales team. Its name is kept confidential.",
+        "problemTitle": "The problem",
+        "problem": [
+          "Sales reps lost track of some customers and could not remember what had been said in each conversation.",
+          "To give a final price they always had to ask marketing, and the sale was left waiting."
+        ],
+        "solutionTitle": "What we did",
+        "solution": [
+          "We gathered all the sales data in one place and processed it with AI in a pseudonymised way.",
+          "Follow-up on every customer, with a summary of each conversation always at hand.",
+          "Final prices calculated on the spot by the sales rep.",
+          "An AI chat so the CEO can query advanced data without depending on anyone."
+        ],
+        "resultTitle": "The outcome",
+        "result": [
+          "No customer is forgotten: the system flags them in time.",
+          "Prices on the spot, without back-and-forth with marketing.",
+          "Management gets answers in seconds."
+        ],
+        "nextTitle": "Is your business next?",
+        "nextText": "If your sales team loses time hunting for data, waiting for prices or trying to remember conversations, let's talk."
+      },
+      "about": {
+        "title": "About us",
+        "text": [
+          "The Solid Chain is a consultancy founded by Roberto Cano, a software engineer with over 20 years of experience in systems where failure is not an option: air surveillance radar, content streaming and protection, video games with millions of players, and financial technology.",
+          "We now put that experience at the service of small businesses that want to use their data and AI with common sense: solid solutions that respect privacy and fit each business."
+        ],
+        "founderRole": "Founder",
+        "founderLabel": "Meet Roberto at robertocano.es"
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "How much does a project cost?",
+            "a": "It depends on the scope, but you always get a fixed quote per phase before we start. You can stop at the end of any phase."
+          },
+          {
+            "q": "I'm not sure exactly what I need. Can you help?",
+            "a": "That is what the first call is for. Tell us how you work today and we will tell you what is worth improving, and what is not."
+          },
+          {
+            "q": "What about the privacy of my data?",
+            "a": "We process information in a pseudonymised way: the AI works without identifying individuals, and the data always belongs to your company."
+          },
+          {
+            "q": "Do I have to change the tools I already use?",
+            "a": "Not necessarily. Whenever possible we connect to what you already have: CRM, ERP, spreadsheets or email."
+          },
+          {
+            "q": "Do you work remotely?",
+            "a": "Yes, we work remotely from Spain, with video calls and on-site visits when the project calls for it."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Let's talk about your business",
+        "text": "Write to us with a short note on what your business does and what you would like to improve. We reply within 48 working hours.",
+        "cta": "Email us",
+        "subject": "I want to improve my company's processes"
+      },
+      "footer": {
+        "founder": "Founded by"
+      }
+    }
   }
 }
