@@ -1,142 +1,146 @@
 {
   "meta": {
-    "title": "Roberto Cano · The Solid Chain",
-    "description": "Roberto Cano — Tech Lead, Developer, Freelancer specializing in Blockchain & Web3 at The Solid Chain. 20+ years across Air Surveillance, Media Content Streaming & Protection, and Mobile Videogaming."
+    "lang": "es",
+    "title": "The Solid Chain · Software a medida para pymes",
+    "description": "The Solid Chain es una consultora de software para pymes: desarrollo a medida, automatización de procesos, IA aplicada y dirección técnica externa, con más de 20 años de experiencia en sistemas exigentes."
   },
-  "statusbar": {
-    "user": "roberto@thesolidchain",
-    "uptime": "20y+",
-    "region": "es-remote-1"
-  },
-  "profile": {
-    "name": "Roberto Cano",
-    "role": "Tech Lead · Developer · Freelancer — Blockchain & Web3",
-    "bio": "25+ years of experience in challenging areas: Air Surveillance, Media Content Streaming & Protection, Mobile Videogaming. Currently focused on Blockchain and Web3 through The Solid Chain — smart contracts, cryptography, technical leadership and architectural design. Lately working on DeFi for institutional vaults",
-    "meta": "MSc Computer Science — UAM Madrid · Codility Golden Award Titanium 2016 · EN ES CA NL"
-  },
-  "metrics": [
-    { "n": "25+", "l": "years shipped" },
-    { "n": "25", "l": "protocols used" },
-    { "n": "7", "l": "industries" },
-    { "n": "2M+", "l": "users served" }
+  "nav": [
+    { "label": "Servicios", "href": "#servicios" },
+    { "label": "Cómo trabajamos", "href": "#proceso" },
+    { "label": "Proyectos", "href": "#proyectos" },
+    { "label": "Quiénes somos", "href": "#nosotros" },
+    { "label": "Preguntas", "href": "#preguntas" }
   ],
-  "experience": [
-    {
-      "period": "2023→2026",
-      "company": "Summer.fi",
-      "role": "Senior Smart Contracts Dev",
-      "summary": "DeFi protocol: leverage, funds, RWA"
-    },
-    {
-      "period": "2022→2023",
-      "company": "Potion Protocol",
-      "role": "Architect and Tech Lead",
-      "summary": "DeFi protocol: AMM, insurance, options"
-    },
-    {
-      "period": "2021→2022",
-      "company": "The ANTHILL",
-      "role": "CTO",
-      "summary": "DAO protocol: stablecoin, governance, passive income"
-    },
-    {
-      "period": "2019→2021",
-      "company": "Outfit7",
-      "role": "Sr. Game Developer",
-      "summary": "Custom engine, Talking Tom franchise"
-    },
-    {
-      "period": "2017→2019",
-      "company": "Social Point",
-      "role": "Sr. Game Developer",
-      "summary": "Dragon City, 2M+ daily users"
-    },
-    {
-      "period": "2014→2017",
-      "company": "Verimatrix",
-      "role": "Sr. Embedded Engineer",
-      "summary": "Multi-OS DRM for OTT streaming"
-    },
-    {
-      "period": "2011→2014",
-      "company": "Irdeto",
-      "role": "Sr. Embedded Engineer",
-      "summary": "Anti-piracy watermarking, satellite"
-    },
-    {
-      "period": "2006→2010",
-      "company": "Nokia",
-      "role": "Streaming Media Engineer",
-      "summary": "Spanish IPTV middleware"
-    },
-    {
-      "period": "2004→2006",
-      "company": "INDRA",
-      "role": "Jr. Radar Engineer",
-      "summary": "Real-time radar signal processing"
+  "hero": {
+    "eyebrow": "Consultoría de software para pymes",
+    "title": "Tecnología que trabaja para tu negocio, no al revés.",
+    "lead": "Te ayudamos a quitarte de encima tareas repetitivas, a construir el software que tu empresa necesita y a tomar buenas decisiones técnicas. Sin jerga, con presupuestos claros y hablando siempre con quien escribe el código.",
+    "cta": "Cuéntanos tu proyecto",
+    "secondary": { "label": "Ver servicios", "href": "#servicios" }
+  },
+  "trust": [
+    { "n": "20+", "l": "años construyendo software exigente" },
+    { "n": "1", "l": "interlocutor técnico, de principio a fin" },
+    { "n": "100%", "l": "del código y los datos, tuyos" },
+    { "n": "30 min", "l": "de primera llamada sin compromiso" }
+  ],
+  "services": {
+    "title": "Qué hacemos",
+    "intro": "Empezamos por entender tu negocio. La tecnología viene después, y solo la que haga falta.",
+    "items": [
+      {
+        "icon": "01",
+        "title": "Software a medida",
+        "text": "Aplicaciones web y herramientas internas hechas para cómo trabaja tu equipo: gestión de pedidos, clientes, inventario o lo que tu negocio necesite."
+      },
+      {
+        "icon": "02",
+        "title": "Automatización de procesos",
+        "text": "Conectamos las herramientas que ya usas y eliminamos el copiar y pegar entre hojas de cálculo, correos y programas. Menos errores, más horas libres."
+      },
+      {
+        "icon": "03",
+        "title": "IA aplicada con criterio",
+        "text": "Asistentes, lectura automática de documentos y facturas, respuestas a clientes. Solo donde aporta, con tus datos protegidos."
+      },
+      {
+        "icon": "04",
+        "title": "Dirección técnica externa",
+        "text": "Un CTO a tiempo parcial: revisamos presupuestos de otros proveedores, auditamos lo que ya tienes y trazamos un plan tecnológico realista."
+      }
+    ]
+  },
+  "process": {
+    "title": "Cómo trabajamos",
+    "intro": "Un proceso sencillo y transparente, para que sepas en todo momento qué se está haciendo y cuánto cuesta.",
+    "steps": [
+      {
+        "title": "Diagnóstico",
+        "text": "Una primera llamada gratuita para entender tu negocio, el problema y qué resultado esperas."
+      },
+      {
+        "title": "Propuesta",
+        "text": "Alcance, plazos y precio por escrito, dividido en fases. Sin letra pequeña."
+      },
+      {
+        "title": "Desarrollo por entregas",
+        "text": "Ves avances reales cada dos semanas y decides sobre la marcha. Nada de cajas negras."
+      },
+      {
+        "title": "Puesta en marcha y soporte",
+        "text": "Formamos a tu equipo, documentamos todo y seguimos a tu lado cuando lo necesites."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Proyectos",
+    "intro": "Algunas de las empresas con las que trabajamos.",
+    "items": [
+      {
+        "name": "Kadion",
+        "sector": "Cliente",
+        "text": "Proyecto en curso. Muy pronto contaremos aquí el reto, lo que construimos y los resultados.",
+        "url": "",
+        "status": "en curso"
+      },
+      {
+        "name": "Tu empresa",
+        "sector": "Próximo proyecto",
+        "text": "¿Tienes un proceso que se come horas cada semana o una idea que no sabes cómo aterrizar? Hablemos.",
+        "url": "#contacto",
+        "status": "disponible"
+      }
+    ]
+  },
+  "about": {
+    "title": "Quiénes somos",
+    "text": [
+      "The Solid Chain es una consultora de software fundada por Roberto Cano, ingeniero informático con más de 20 años de experiencia en sistemas donde fallar no es una opción: radar de vigilancia aérea, streaming y protección de contenidos, videojuegos con millones de usuarios y tecnología financiera.",
+      "Esa experiencia la ponemos ahora al servicio de pymes que quieren usar la tecnología con sentido común: soluciones sólidas, mantenibles y a la medida de cada negocio."
+    ],
+    "founder": {
+      "name": "Roberto Cano",
+      "role": "Fundador",
+      "url": "https://robertocano.es",
+      "label": "Conoce a Roberto en robertocano.es"
     }
-  ],
-  "skills": [
-    { "name": "Solidity / Web3", "level": 90 },
-    { "name": "Cryptography", "level": 80 },
-    { "name": "AI management", "level": 70 },
-    { "name": "C / C++", "level": 90 },
-    { "name": "React / Node", "level": 50 }
-  ],
-  "tags": [
-    "smart-contracts",
-    "ethereum",
-    "defi",
-    "rwa",
-    "architecture",
-    "security",
-    "leadership",
-    "governance"
-  ],
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Cuánto cuesta un proyecto?",
+        "a": "Depende del alcance, pero siempre recibes un presupuesto cerrado por fases antes de empezar. Puedes parar al final de cualquier fase."
+      },
+      {
+        "q": "No sé exactamente lo que necesito. ¿Podéis ayudarme?",
+        "a": "Para eso está la primera llamada. Nos cuentas cómo trabajáis hoy y te decimos qué merece la pena automatizar o construir, y qué no."
+      },
+      {
+        "q": "¿De quién es el software cuando terminamos?",
+        "a": "Tuyo. El código, los datos y las cuentas de los servicios quedan a nombre de tu empresa."
+      },
+      {
+        "q": "¿Trabajáis en remoto?",
+        "a": "Sí, trabajamos en remoto desde España, con reuniones por videollamada y visitas presenciales cuando el proyecto lo pide."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Hablemos de tu proyecto",
+    "text": "Escríbenos contando brevemente tu empresa y qué te gustaría mejorar. Te respondemos en menos de 48 horas laborables.",
+    "email": "roberto.cano@thesolidchain.com",
+    "cta": "Escríbenos"
+  },
   "socials": [
-    {
-      "proto": "git://",
-      "label": "github.com/robercano",
-      "url": "https://github.com/robercano"
-    },
-    {
-      "proto": "git://",
-      "label": "github.com/orgs/The-Solid-Chain",
-      "url": "https://github.com/orgs/The-Solid-Chain"
-    },
-    {
-      "proto": "https://",
-      "label": "linkedin.com/in/robertocano",
-      "url": "https://linkedin.com/in/robertocano"
-    },
-    {
-      "proto": "https://",
-      "label": "twitter.com/thesolidchain",
-      "url": "https://twitter.com/thesolidchain"
-    },
-    {
-      "proto": "lens://",
-      "label": "thesolidchain.lens",
-      "url": "https://www.lensfrens.xyz/thesolidchain.lens"
-    },
-    {
-      "proto": "mailto:",
-      "label": "roberto.cano@thesolidchain.com",
-      "url": "mailto:roberto.cano@thesolidchain.com"
-    }
-  ],
-  "cv": {
-    "url": "cv/RobertoCano-TheSolidChain-CurriculumVitae.pdf",
-    "filename": "RobertoCano-TheSolidChain-CurriculumVitae.pdf",
-    "mime": "application/pdf"
-  },
-  "products": [
-    { "name": "reCode", "url": "https://recode.thesolidchain.com", "status": "provisioning" },
-    { "name": "reDeploy", "url": "https://redeploy.thesolidchain.com", "status": "provisioning" },
-    { "name": "reDeFi", "url": "https://redefi.thesolidchain.com", "status": "provisioning" }
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/robertocano" },
+    { "label": "GitHub", "url": "https://github.com/The-Solid-Chain" }
   ],
   "footer": {
     "year": 2026,
-    "text": "The Solid Chain — plain html/css, zero dependencies"
+    "text": "The Solid Chain",
+    "founder": "Fundada por",
+    "founderName": "Roberto Cano",
+    "founderUrl": "https://robertocano.es"
   }
 }

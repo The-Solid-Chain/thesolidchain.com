@@ -1,519 +1,188 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Roberto Cano — Tech Lead, Developer, Freelancer specializing in Blockchain &amp; Web3 at The Solid Chain. 20+ years across Air Surveillance, Media Content Streaming &amp; Protection, and Mobile Videogaming." />
-    <title>Roberto Cano · The Solid Chain</title>
+    <meta name="description" content="The Solid Chain es una consultora de software para pymes: desarrollo a medida, automatización de procesos, IA aplicada y dirección técnica externa, con más de 20 años de experiencia en sistemas exigentes." />
+    <title>The Solid Chain · Software a medida para pymes</title>
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="tsc-favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <style>
-      :root {
-        --bg: #0d0a05;
-        --panel: #121008;
-        --edge: #292112;
-        --ink: #e4dac2;
-        --dim: #8a7b5c;
-        --accent: #f5a524;
-        --ok: #3fb950;
-        --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: repeating-linear-gradient(0deg, rgba(245, 165, 36, 0.015) 0 1px, transparent 1px 3px), var(--bg);
-        color: var(--ink);
-        font-family: var(--mono);
-        font-size: 13.5px;
-        line-height: 1.65;
-      }
-      .statusbar {
-        display: flex;
-        gap: 18px;
-        flex-wrap: wrap;
-        align-items: center;
-        padding: 6px 18px;
-        background: var(--panel);
-        border-bottom: 1px solid var(--edge);
-        font-size: 11.5px;
-        color: var(--dim);
-        position: sticky;
-        top: 0;
-        z-index: 5;
-      }
-      .statusbar .brand {
-        display: inline-flex;
-        align-items: center;
-      }
-      .statusbar .brand img {
-        display: block;
-      }
-      .statusbar .dots {
-        display: inline-flex;
-        gap: 6px;
-        margin-right: 4px;
-      }
-      .statusbar .dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-      }
-      .dot.r {
-        background: #e5534b;
-      }
-      .dot.y {
-        background: #d4a72c;
-      }
-      .dot.g {
-        background: #3fb950;
-      }
-      .statusbar b {
-        color: var(--ink);
-        font-weight: 600;
-      }
-      .led {
-        color: var(--ok);
-      }
-      .led::before {
-        content: "\25cf ";
-      }
-      .cursor {
-        display: inline-block;
-        width: 8px;
-        height: 14px;
-        margin-left: auto;
-        background: var(--accent);
-        animation: blink 1.1s steps(1) infinite;
-      }
-      @keyframes blink {
-        50% {
-          opacity: 0;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .cursor {
-          animation: none;
-        }
-      }
-      .grid {
-        max-width: 1140px;
-        margin: 22px auto 60px;
-        padding: 0 18px;
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap: 16px;
-      }
-      .panel {
-        background: var(--panel);
-        border: 1px solid var(--edge);
-        border-radius: 6px;
-        grid-column: span 12;
-      }
-      .panel .head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding: 9px 16px;
-        border-bottom: 1px solid var(--edge);
-        font-size: 12px;
-      }
-      .panel .head .cmd {
-        color: var(--accent);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .panel .head .cmd::before {
-        content: "$ ";
-        color: var(--dim);
-      }
-      .panel .head .r {
-        color: var(--dim);
-        font-size: 11px;
-        white-space: nowrap;
-      }
-      .panel .head .r::before {
-        content: "# ";
-      }
-      .panel .body {
-        padding: 18px;
-      }
-      .c6 {
-        grid-column: span 6;
-      }
-      .c4 {
-        grid-column: span 4;
-      }
-      .c8 {
-        grid-column: span 8;
-      }
-      @media (max-width: 820px) {
-        .c6,
-        .c4,
-        .c8 {
-          grid-column: span 12;
-        }
-      }
-      h1 {
-        font-size: clamp(24px, 4vw, 34px);
-        margin: 0 0 2px;
-        color: #f7eed9;
-        letter-spacing: -0.01em;
-      }
-      .role {
-        color: var(--accent);
-        margin: 0 0 12px;
-        font-size: 13px;
-      }
-      .bio {
-        color: var(--ink);
-        max-width: 68ch;
-        margin: 0;
-      }
-      .meta {
-        color: var(--dim);
-        margin-top: 12px;
-        font-size: 12px;
-      }
-      .tiles {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 12px;
-      }
-      .tile {
-        border: 1px solid var(--edge);
-        border-radius: 5px;
-        padding: 12px 14px;
-        background: var(--bg);
-      }
-      .tile .n {
-        font-size: 24px;
-        color: var(--accent);
-        font-variant-numeric: tabular-nums;
-      }
-      .tile .l {
-        font-size: 10.5px;
-        color: var(--dim);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-      .logline {
-        display: grid;
-        grid-template-columns: 11ch 1fr;
-        gap: 12px;
-        padding: 9px 0;
-        border-top: 1px dashed var(--edge);
-      }
-      .logline:first-child {
-        border-top: 0;
-      }
-      .logline .ts {
-        color: var(--accent);
-        font-size: 12px;
-        font-variant-numeric: tabular-nums;
-      }
-      .logline b {
-        color: #f7eed9;
-        font-weight: 600;
-      }
-      .logline .msg {
-        color: var(--dim);
-        font-size: 12.5px;
-      }
-      .bar {
-        white-space: pre;
-        color: var(--accent);
-        font-size: 13px;
-        margin: 8px 0;
-        overflow-x: auto;
-      }
-      .bar .label {
-        color: var(--ink);
-        display: inline-block;
-        width: 17ch;
-      }
-      .bar .pct {
-        color: var(--dim);
-      }
-      .tagrow {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-        margin-top: 14px;
-      }
-      .tag {
-        font-size: 11px;
-        color: var(--dim);
-        border: 1px solid var(--edge);
-        border-radius: 3px;
-        padding: 2px 8px;
-      }
-      table.links {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      table.links td {
-        padding: 9px 4px;
-        border-top: 1px dashed var(--edge);
-        font-size: 12.5px;
-      }
-      table.links tr:first-child td {
-        border-top: 0;
-      }
-      table.links .proto {
-        color: var(--dim);
-        width: 10ch;
-      }
-      table.links a {
-        color: var(--ink);
-        text-decoration: none;
-        font-weight: 600;
-      }
-      table.links a:hover,
-      table.links a:focus-visible {
-        color: var(--accent);
-        outline: none;
-      }
-      table.links .st {
-        text-align: right;
-        color: var(--ok);
-        font-size: 11px;
-      }
-      .cvrow {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        flex-wrap: wrap;
-      }
-      .cvbtn {
-        display: inline-block;
-        padding: 11px 22px;
-        border: 1px solid var(--accent);
-        border-radius: 5px;
-        background: rgba(245, 165, 36, 0.07);
-        color: var(--accent);
-        font-weight: 700;
-        text-decoration: none;
-        font-size: 13px;
-      }
-      .cvbtn:hover,
-      .cvbtn:focus-visible {
-        background: var(--accent);
-        color: #140f04;
-        outline: none;
-      }
-      .cvmeta {
-        color: var(--dim);
-        font-size: 12px;
-      }
-      .svc {
-        margin-top: 18px;
-      }
-      .svc td {
-        padding: 10px 4px;
-        border-top: 1px dashed var(--edge);
-      }
-      .svc .prov {
-        color: var(--ok);
-        font-size: 11px;
-        text-align: right;
-      }
-      .svc .prov::before {
-        content: "\25cc ";
-        display: inline-block;
-        animation: spin 2s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .svc .prov::before {
-          animation: none;
-        }
-      }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      footer {
-        max-width: 1140px;
-        margin: 0 auto;
-        padding: 0 18px 40px;
-        color: var(--dim);
-        font-size: 11px;
-      }
-      footer .prompt {
-        color: var(--accent);
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="statusbar">
-      <a class="brand" href="/" aria-label="The Solid Chain"><img src="assets/tsc-logo.svg" alt="" width="56" height="56" /></a>
-      <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
-      <span><b>roberto@thesolidchain</b>: ~</span>
-      <span class="led">online</span>
-      <span>uptime: <b>20y+</b></span>
-      <span>region: <b>es-remote-1</b></span>
-      <span class="cursor"></span>
-    </div>
-    <div class="grid">
-      <div class="panel c8">
-        <div class="head"><span class="cmd">whoami</span><span class="r">profile</span></div>
-        <div class="body">
-          <h1>Roberto Cano</h1>
-          <p class="role">Tech Lead · Developer · Freelancer — Blockchain &amp; Web3</p>
-          <p class="bio">25+ years of experience in challenging areas: Air Surveillance, Media Content Streaming &amp; Protection, Mobile Videogaming. Currently focused on Blockchain and Web3 through The Solid Chain — smart contracts, cryptography, technical leadership and architectural design. Lately working on DeFi for institutional vaults</p>
-          <p class="meta">MSc Computer Science — UAM Madrid · Codility Golden Award Titanium 2016 · EN ES CA NL</p>
-        </div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top"><img src="assets/tsc-logo-dark.svg" alt="" width="40" height="40" /><span>The Solid Chain</span></a>
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#proceso">Cómo trabajamos</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#nosotros">Quiénes somos</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-small" href="#contacto">Escríbenos</a>
       </div>
-      <div class="panel c4">
-        <div class="head"><span class="cmd">uptime --stats</span></div>
-        <div class="body tiles">
-          <div class="tile">
-            <div class="n">25+</div>
-            <div class="l">years shipped</div>
-          </div>
-          <div class="tile">
-            <div class="n">25</div>
-            <div class="l">protocols used</div>
-          </div>
-          <div class="tile">
-            <div class="n">7</div>
-            <div class="l">industries</div>
-          </div>
-          <div class="tile">
-            <div class="n">2M+</div>
-            <div class="l">users served</div>
+    </header>
+    <main>
+      <section class="hero" id="top">
+        <div class="wrap">
+          <p class="eyebrow">Consultoría de software para pymes</p>
+          <h1>Tecnología que trabaja para tu negocio, no al revés.</h1>
+          <p class="lead">Te ayudamos a quitarte de encima tareas repetitivas, a construir el software que tu empresa necesita y a tomar buenas decisiones técnicas. Sin jerga, con presupuestos claros y hablando siempre con quien escribe el código.</p>
+          <p class="actions">
+            <a class="btn" href="#contacto">Cuéntanos tu proyecto</a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          </p>
+          <ul class="trust">
+            <li>
+              <span class="n">20+</span>
+              <span class="l">años construyendo software exigente</span>
+            </li>
+            <li>
+              <span class="n">1</span>
+              <span class="l">interlocutor técnico, de principio a fin</span>
+            </li>
+            <li>
+              <span class="n">100%</span>
+              <span class="l">del código y los datos, tuyos</span>
+            </li>
+            <li>
+              <span class="n">30 min</span>
+              <span class="l">de primera llamada sin compromiso</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="section" id="servicios">
+        <div class="wrap">
+          <h2>Qué hacemos</h2>
+          <p class="intro">Empezamos por entender tu negocio. La tecnología viene después, y solo la que haga falta.</p>
+          <div class="cards">
+            <article class="card">
+              <span class="num">01</span>
+              <h3>Software a medida</h3>
+              <p>Aplicaciones web y herramientas internas hechas para cómo trabaja tu equipo: gestión de pedidos, clientes, inventario o lo que tu negocio necesite.</p>
+            </article>
+            <article class="card">
+              <span class="num">02</span>
+              <h3>Automatización de procesos</h3>
+              <p>Conectamos las herramientas que ya usas y eliminamos el copiar y pegar entre hojas de cálculo, correos y programas. Menos errores, más horas libres.</p>
+            </article>
+            <article class="card">
+              <span class="num">03</span>
+              <h3>IA aplicada con criterio</h3>
+              <p>Asistentes, lectura automática de documentos y facturas, respuestas a clientes. Solo donde aporta, con tus datos protegidos.</p>
+            </article>
+            <article class="card">
+              <span class="num">04</span>
+              <h3>Dirección técnica externa</h3>
+              <p>Un CTO a tiempo parcial: revisamos presupuestos de otros proveedores, auditamos lo que ya tienes y trazamos un plan tecnológico realista.</p>
+            </article>
           </div>
         </div>
-      </div>
-      <div class="panel c6">
-        <div class="head"><span class="cmd">cat experience.log</span><span class="r">tail -n 9</span></div>
-        <div class="body">
-          <div class="logline">
-            <span class="ts">2023→2026</span><span><b>Summer.fi</b> — Senior Smart Contracts Dev<br /><span class="msg">DeFi protocol: leverage, funds, RWA</span></span>
-          </div>
-          <div class="logline">
-            <span class="ts">2022→2023</span><span><b>Potion Protocol</b> — Architect and Tech Lead<br /><span class="msg">DeFi protocol: AMM, insurance, options</span></span>
-          </div>
-          <div class="logline">
-            <span class="ts">2021→2022</span><span><b>The ANTHILL</b> — CTO<br /><span class="msg">DAO protocol: stablecoin, governance, passive income</span></span>
-          </div>
-          <div class="logline">
-            <span class="ts">2019→2021</span><span><b>Outfit7</b> — Sr. Game Developer<br /><span class="msg">Custom engine, Talking Tom franchise</span></span>
-          </div>
-          <div class="logline">
-            <span class="ts">2017→2019</span><span><b>Social Point</b> — Sr. Game Developer<br /><span class="msg">Dragon City, 2M+ daily users</span></span>
-          </div>
-          <div class="logline">
-            <span class="ts">2014→2017</span><span><b>Verimatrix</b> — Sr. Embedded Engineer<br /><span class="msg">Multi-OS DRM for OTT streaming</span></span>
-          </div>
-          <div class="logline">
-            <span class="ts">2011→2014</span><span><b>Irdeto</b> — Sr. Embedded Engineer<br /><span class="msg">Anti-piracy watermarking, satellite</span></span>
-          </div>
-          <div class="logline">
-            <span class="ts">2006→2010</span><span><b>Nokia</b> — Streaming Media Engineer<br /><span class="msg">Spanish IPTV middleware</span></span>
-          </div>
-          <div class="logline">
-            <span class="ts">2004→2006</span><span><b>INDRA</b> — Jr. Radar Engineer<br /><span class="msg">Real-time radar signal processing</span></span>
+      </section>
+      <section class="section section-alt" id="proceso">
+        <div class="wrap">
+          <h2>Cómo trabajamos</h2>
+          <p class="intro">Un proceso sencillo y transparente, para que sepas en todo momento qué se está haciendo y cuánto cuesta.</p>
+          <ol class="steps">
+            <li>
+              <h3>Diagnóstico</h3>
+              <p>Una primera llamada gratuita para entender tu negocio, el problema y qué resultado esperas.</p>
+            </li>
+            <li>
+              <h3>Propuesta</h3>
+              <p>Alcance, plazos y precio por escrito, dividido en fases. Sin letra pequeña.</p>
+            </li>
+            <li>
+              <h3>Desarrollo por entregas</h3>
+              <p>Ves avances reales cada dos semanas y decides sobre la marcha. Nada de cajas negras.</p>
+            </li>
+            <li>
+              <h3>Puesta en marcha y soporte</h3>
+              <p>Formamos a tu equipo, documentamos todo y seguimos a tu lado cuando lo necesites.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="section" id="proyectos">
+        <div class="wrap">
+          <h2>Proyectos</h2>
+          <p class="intro">Algunas de las empresas con las que trabajamos.</p>
+          <div class="cards cards-2">
+            <article class="card project">
+              <p class="sector">Cliente<span class="status">en curso</span></p>
+              <h3>Kadion</h3>
+              <p>Proyecto en curso. Muy pronto contaremos aquí el reto, lo que construimos y los resultados.</p>
+            </article>
+            <article class="card project">
+              <p class="sector">Próximo proyecto<span class="status">disponible</span></p>
+              <h3><a href="#contacto">Tu empresa</a></h3>
+              <p>¿Tienes un proceso que se come horas cada semana o una idea que no sabes cómo aterrizar? Hablemos.</p>
+            </article>
           </div>
         </div>
-      </div>
-      <div class="panel c6">
-        <div class="head"><span class="cmd">cat skills.conf</span><span class="r">calibrated 2026</span></div>
-        <div class="body">
-          <div class="bar"><span class="label">Solidity / Web3</span>████████████████████████████░░░ <span class="pct">90%</span></div>
-          <div class="bar"><span class="label">Cryptography</span>█████████████████████████░░░░░░ <span class="pct">80%</span></div>
-          <div class="bar"><span class="label">AI management</span>██████████████████████░░░░░░░░░ <span class="pct">70%</span></div>
-          <div class="bar"><span class="label">C / C++</span>████████████████████████████░░░ <span class="pct">90%</span></div>
-          <div class="bar"><span class="label">React / Node</span>████████████████░░░░░░░░░░░░░░░ <span class="pct">50%</span></div>
-          <div class="tagrow"><span class="tag">smart-contracts</span><span class="tag">ethereum</span><span class="tag">defi</span><span class="tag">rwa</span><span class="tag">architecture</span><span class="tag">security</span><span class="tag">leadership</span><span class="tag">governance</span></div>
-        </div>
-      </div>
-      <div class="panel c6">
-        <div class="head"><span class="cmd">ls -la ~/socials/</span><span class="r">6 endpoints</span></div>
-        <div class="body">
-          <table class="links">
-            <tbody>
-              <tr>
-                <td class="proto">git://</td>
-                <td><a href="https://github.com/robercano">github.com/robercano</a></td>
-                <td class="st">200 OK</td>
-              </tr>
-              <tr>
-                <td class="proto">git://</td>
-                <td><a href="https://github.com/orgs/The-Solid-Chain">github.com/orgs/The-Solid-Chain</a></td>
-                <td class="st">200 OK</td>
-              </tr>
-              <tr>
-                <td class="proto">https://</td>
-                <td><a href="https://linkedin.com/in/robertocano">linkedin.com/in/robertocano</a></td>
-                <td class="st">200 OK</td>
-              </tr>
-              <tr>
-                <td class="proto">https://</td>
-                <td><a href="https://twitter.com/thesolidchain">twitter.com/thesolidchain</a></td>
-                <td class="st">200 OK</td>
-              </tr>
-              <tr>
-                <td class="proto">lens://</td>
-                <td><a href="https://www.lensfrens.xyz/thesolidchain.lens">thesolidchain.lens</a></td>
-                <td class="st">200 OK</td>
-              </tr>
-              <tr>
-                <td class="proto">mailto:</td>
-                <td><a href="mailto:roberto.cano@thesolidchain.com">roberto.cano@thesolidchain.com</a></td>
-                <td class="st">200 OK</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="panel c6">
-        <div class="head"><span class="cmd">./download --cv &amp;&amp; systemctl status subdomains</span></div>
-        <div class="body">
-          <div class="cvrow">
-            <a class="cvbtn" href="cv/RobertoCano-TheSolidChain-CurriculumVitae.pdf">⬇ fetch cv.pdf</a>
-            <span class="cvmeta">RobertoCano-TheSolidChain-CurriculumVitae.pdf · application/pdf</span>
+      </section>
+      <section class="section section-dark" id="nosotros">
+        <div class="wrap about">
+          <div>
+            <h2>Quiénes somos</h2>
+            <p>The Solid Chain es una consultora de software fundada por Roberto Cano, ingeniero informático con más de 20 años de experiencia en sistemas donde fallar no es una opción: radar de vigilancia aérea, streaming y protección de contenidos, videojuegos con millones de usuarios y tecnología financiera.</p>
+            <p>Esa experiencia la ponemos ahora al servicio de pymes que quieren usar la tecnología con sentido común: soluciones sólidas, mantenibles y a la medida de cada negocio.</p>
           </div>
-          <table class="links svc">
-            <tbody>
-              <tr>
-                <td class="proto">svc://</td>
-                <td>
-                  <a href="https://recode.thesolidchain.com"><b>reCode</b></a>
-                </td>
-                <td class="prov">provisioned</td>
-              </tr>
-              <tr>
-                <td class="proto">svc://</td>
-                <td>
-                  <a href="https://redeploy.thesolidchain.com"><b>reDeploy</b></a>
-                </td>
-                <td class="prov">provisioned</td>
-              </tr>
-              <tr>
-                <td class="proto">svc://</td>
-                <td>
-                  <a href="https://redefi.thesolidchain.com"><b>reDeFi</b></a>
-                </td>
-                <td class="prov">provisioned</td>
-              </tr>
-            </tbody>
-          </table>
+          <aside class="founder">
+            <img src="assets/tsc-logo.svg" alt="" width="72" height="72" />
+            <p class="founder-name">Roberto Cano</p>
+            <p class="founder-role">Fundador</p>
+            <a href="https://robertocano.es">Conoce a Roberto en robertocano.es →</a>
+          </aside>
         </div>
+      </section>
+      <section class="section" id="preguntas">
+        <div class="wrap narrow">
+          <h2>Preguntas frecuentes</h2>
+          <details>
+            <summary>¿Cuánto cuesta un proyecto?</summary>
+            <p>Depende del alcance, pero siempre recibes un presupuesto cerrado por fases antes de empezar. Puedes parar al final de cualquier fase.</p>
+          </details>
+          <details>
+            <summary>No sé exactamente lo que necesito. ¿Podéis ayudarme?</summary>
+            <p>Para eso está la primera llamada. Nos cuentas cómo trabajáis hoy y te decimos qué merece la pena automatizar o construir, y qué no.</p>
+          </details>
+          <details>
+            <summary>¿De quién es el software cuando terminamos?</summary>
+            <p>Tuyo. El código, los datos y las cuentas de los servicios quedan a nombre de tu empresa.</p>
+          </details>
+          <details>
+            <summary>¿Trabajáis en remoto?</summary>
+            <p>Sí, trabajamos en remoto desde España, con reuniones por videollamada y visitas presenciales cuando el proyecto lo pide.</p>
+          </details>
+        </div>
+      </section>
+      <section class="section contact" id="contacto">
+        <div class="wrap narrow">
+          <h2>Hablemos de tu proyecto</h2>
+          <p class="intro">Escríbenos contando brevemente tu empresa y qué te gustaría mejorar. Te respondemos en menos de 48 horas laborables.</p>
+          <p class="actions">
+            <a class="btn" href="mailto:roberto.cano@thesolidchain.com?subject=Proyecto%20para%20The%20Solid%20Chain">Escríbenos</a>
+          </p>
+          <p class="email"><a href="mailto:roberto.cano@thesolidchain.com">roberto.cano@thesolidchain.com</a></p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© 2026 The Solid Chain · Fundada por <a href="https://robertocano.es">Roberto Cano</a></p>
+        <p class="social">
+          <a href="https://linkedin.com/in/robertocano">LinkedIn</a>
+          <a href="https://github.com/The-Solid-Chain">GitHub</a>
+        </p>
       </div>
-    </div>
-    <footer><span class="prompt">roberto@thesolidchain:~$</span> © 2026 The Solid Chain — plain html/css, zero dependencies</footer>
+    </footer>
   </body>
 </html>
