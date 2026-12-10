@@ -1,142 +1,598 @@
 {
-  "meta": {
-    "title": "Roberto Cano · The Solid Chain",
-    "description": "Roberto Cano — Tech Lead, Developer, Freelancer specializing in Blockchain & Web3 at The Solid Chain. 20+ years across Air Surveillance, Media Content Streaming & Protection, and Mobile Videogaming."
-  },
-  "statusbar": {
-    "user": "roberto@thesolidchain",
-    "uptime": "20y+",
-    "region": "es-remote-1"
-  },
-  "profile": {
-    "name": "Roberto Cano",
-    "role": "Tech Lead · Developer · Freelancer — Blockchain & Web3",
-    "bio": "25+ years of experience in challenging areas: Air Surveillance, Media Content Streaming & Protection, Mobile Videogaming. Currently focused on Blockchain and Web3 through The Solid Chain — smart contracts, cryptography, technical leadership and architectural design. Lately working on DeFi for institutional vaults",
-    "meta": "MSc Computer Science — UAM Madrid · Codility Golden Award Titanium 2016 · EN ES CA NL"
-  },
-  "metrics": [
-    { "n": "25+", "l": "years shipped" },
-    { "n": "25", "l": "protocols used" },
-    { "n": "7", "l": "industries" },
-    { "n": "2M+", "l": "users served" }
-  ],
-  "experience": [
-    {
-      "period": "2023→2026",
-      "company": "Summer.fi",
-      "role": "Senior Smart Contracts Dev",
-      "summary": "DeFi protocol: leverage, funds, RWA"
+  "shared": {
+    "site": "https://thesolidchain.com",
+    "defaultLang": "es",
+    "languages": ["es", "ca", "en"],
+    "email": "info@thesolidchain.com",
+    "founder": {
+      "name": "Roberto Cano",
+      "url": "https://robertocano.es",
+      "initials": "RC"
     },
-    {
-      "period": "2022→2023",
-      "company": "Potion Protocol",
-      "role": "Architect and Tech Lead",
-      "summary": "DeFi protocol: AMM, insurance, options"
-    },
-    {
-      "period": "2021→2022",
-      "company": "The ANTHILL",
-      "role": "CTO",
-      "summary": "DAO protocol: stablecoin, governance, passive income"
-    },
-    {
-      "period": "2019→2021",
-      "company": "Outfit7",
-      "role": "Sr. Game Developer",
-      "summary": "Custom engine, Talking Tom franchise"
-    },
-    {
-      "period": "2017→2019",
-      "company": "Social Point",
-      "role": "Sr. Game Developer",
-      "summary": "Dragon City, 2M+ daily users"
-    },
-    {
-      "period": "2014→2017",
-      "company": "Verimatrix",
-      "role": "Sr. Embedded Engineer",
-      "summary": "Multi-OS DRM for OTT streaming"
-    },
-    {
-      "period": "2011→2014",
-      "company": "Irdeto",
-      "role": "Sr. Embedded Engineer",
-      "summary": "Anti-piracy watermarking, satellite"
-    },
-    {
-      "period": "2006→2010",
-      "company": "Nokia",
-      "role": "Streaming Media Engineer",
-      "summary": "Spanish IPTV middleware"
-    },
-    {
-      "period": "2004→2006",
-      "company": "INDRA",
-      "role": "Jr. Radar Engineer",
-      "summary": "Real-time radar signal processing"
-    }
-  ],
-  "skills": [
-    { "name": "Solidity / Web3", "level": 90 },
-    { "name": "Cryptography", "level": 80 },
-    { "name": "AI management", "level": 70 },
-    { "name": "C / C++", "level": 90 },
-    { "name": "React / Node", "level": 50 }
-  ],
-  "tags": [
-    "smart-contracts",
-    "ethereum",
-    "defi",
-    "rwa",
-    "architecture",
-    "security",
-    "leadership",
-    "governance"
-  ],
-  "socials": [
-    {
-      "proto": "git://",
-      "label": "github.com/robercano",
-      "url": "https://github.com/robercano"
-    },
-    {
-      "proto": "git://",
-      "label": "github.com/orgs/The-Solid-Chain",
-      "url": "https://github.com/orgs/The-Solid-Chain"
-    },
-    {
-      "proto": "https://",
-      "label": "linkedin.com/in/robertocano",
-      "url": "https://linkedin.com/in/robertocano"
-    },
-    {
-      "proto": "https://",
-      "label": "twitter.com/thesolidchain",
-      "url": "https://twitter.com/thesolidchain"
-    },
-    {
-      "proto": "lens://",
-      "label": "thesolidchain.lens",
-      "url": "https://www.lensfrens.xyz/thesolidchain.lens"
-    },
-    {
-      "proto": "mailto:",
-      "label": "roberto.cano@thesolidchain.com",
-      "url": "mailto:roberto.cano@thesolidchain.com"
-    }
-  ],
-  "cv": {
-    "url": "cv/RobertoCano-TheSolidChain-CurriculumVitae.pdf",
-    "filename": "RobertoCano-TheSolidChain-CurriculumVitae.pdf",
-    "mime": "application/pdf"
-  },
-  "products": [
-    { "name": "reCode", "url": "https://recode.thesolidchain.com", "status": "provisioning" },
-    { "name": "reDeploy", "url": "https://redeploy.thesolidchain.com", "status": "provisioning" },
-    { "name": "reDeFi", "url": "https://redefi.thesolidchain.com", "status": "provisioning" }
-  ],
-  "footer": {
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/robertocano"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/The-Solid-Chain"
+      }
+    ],
     "year": 2026,
-    "text": "The Solid Chain — plain html/css, zero dependencies"
+    "chatRows": [
+      ["CLI-7F3A", "−34 %"],
+      ["CLI-21C9", "−27 %"],
+      ["CLI-B04E", "−21 %"]
+    ]
+  },
+  "i18n": {
+    "es": {
+      "langName": "Español",
+      "meta": {
+        "title": "The Solid Chain · Consultoría de procesos con IA para pymes",
+        "description": "The Solid Chain ayuda a pymes a mejorar su embudo de ventas, consolidar su información y gestionar clientes y precios de forma inteligente, con datos e IA."
+      },
+      "nav": [
+        {
+          "id": "services",
+          "label": "Servicios"
+        },
+        {
+          "id": "process",
+          "label": "Cómo trabajamos"
+        },
+        {
+          "id": "case",
+          "label": "Caso real"
+        },
+        {
+          "id": "about",
+          "label": "Quiénes somos"
+        },
+        {
+          "id": "faq",
+          "label": "Preguntas"
+        }
+      ],
+      "hero": {
+        "kicker": "consultoría de procesos con IA para pymes",
+        "title": ["Software sólido.", "IA con cabeza.", "Trato de tú a tú."],
+        "lead": "Llevamos más de 20 años construyendo sistemas que no pueden fallar. Ahora ponemos esa experiencia, y la inteligencia artificial, al servicio de tu pyme: más ventas, precios al momento y decisiones con datos, con tu información siempre protegida.",
+        "cta": "Pide tu diagnóstico gratuito",
+        "secondary": "Conoce el caso real"
+      },
+      "services": {
+        "title": "Procesos comerciales que no dejan escapar ventas.",
+        "intro": "Mejoramos los procesos que más pesan en una pyme. Empezamos por entender cómo trabajáis hoy y solo añadimos la tecnología que haga falta.",
+        "items": [
+          {
+            "title": "Embudo de ventas",
+            "text": "Seguimiento de cada oportunidad de principio a fin: recordatorios, resumen de cada conversación y avisos cuando un cliente lleva demasiado tiempo sin noticias. Nadie se queda por el camino."
+          },
+          {
+            "title": "Captura y consolidación de información",
+            "text": "Reunimos en una única fuente fiable los datos repartidos entre correos, hojas de cálculo, CRM y ERP, y los procesamos con IA de forma pseudoanónima."
+          },
+          {
+            "title": "Gestión inteligente de clientes",
+            "text": "Una ficha viva de cada cliente con su historial, sus necesidades y su potencial. Tu equipo sabe con quién hablar, cuándo y de qué."
+          },
+          {
+            "title": "Gestión inteligente de precios",
+            "text": "Tu equipo comercial calcula el precio final al momento, con tus reglas, márgenes y condiciones, sin esperar a que marketing o dirección respondan."
+          }
+        ]
+      },
+      "process": {
+        "title": "Cómo trabajamos",
+        "intro": "Un proceso sencillo y transparente, para que sepas en todo momento qué se está haciendo y cuánto cuesta.",
+        "steps": [
+          {
+            "title": "Diagnóstico",
+            "text": "Una primera llamada gratuita para entender tu negocio, tus procesos y qué resultado esperas."
+          },
+          {
+            "title": "Propuesta",
+            "text": "Alcance, plazos y precio por escrito, dividido en fases. Sin letra pequeña."
+          },
+          {
+            "title": "Piloto y entregas",
+            "text": "Empezamos por lo que más impacto tiene y ves avances reales cada pocas semanas."
+          },
+          {
+            "title": "Puesta en marcha y soporte",
+            "text": "Formamos a tu equipo, documentamos todo y seguimos a tu lado cuando lo necesites."
+          }
+        ]
+      },
+      "case": {
+        "title": "Caso real",
+        "intro": "Una pyme con equipo comercial propio. Mantenemos su nombre en confidencialidad.",
+        "problemTitle": "El problema",
+        "problem": [
+          "Los comerciales perdían el hilo de algunos clientes y no recordaban bien lo hablado en cada conversación.",
+          "Para dar un precio final siempre tenían que pedirlo a marketing, y la venta se quedaba esperando."
+        ],
+        "solutionTitle": "Lo que hicimos",
+        "solution": [
+          "Recopilamos todos los datos comerciales en un único sitio y los procesamos con IA de forma pseudoanónima.",
+          "Seguimiento de cada cliente con el resumen de cada conversación siempre a mano.",
+          "Cálculo del precio final al momento, por el propio comercial.",
+          "Un chat con IA para que el CEO consulte datos avanzados sin depender de nadie."
+        ],
+        "resultTitle": "El resultado",
+        "result": [
+          "Ningún cliente se queda olvidado: el sistema avisa a tiempo.",
+          "Precios en el momento, sin idas y venidas con marketing.",
+          "Dirección con respuestas en segundos."
+        ],
+        "nextTitle": "¿Tu empresa es la siguiente?",
+        "nextText": "Si tu equipo comercial pierde tiempo buscando datos, esperando precios o recordando conversaciones, hablemos.",
+        "nextCta": "Pide tu diagnóstico gratuito"
+      },
+      "about": {
+        "kicker": "quién está detrás",
+        "title": "Hablas con quien construye tu solución.",
+        "text": "He trabajado en radar de vigilancia aérea en INDRA, televisión IP en Nokia, antipiratería en Irdeto y Verimatrix, videojuegos con millones de jugadores en Social Point y Outfit7, y tecnología financiera. Ese rigor es el que aplico a tu empresa.",
+        "badges": [
+          "🔒 Datos pseudoanonimizados",
+          "🇪🇺 RGPD",
+          "🧠 IA aplicada",
+          "🤝 Sin intermediarios"
+        ],
+        "founderRole": "Fundador",
+        "founderSub": "Ingeniero informático, UAM",
+        "founderLabel": "Más sobre mí en robertocano.es"
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "items": [
+          {
+            "q": "¿Cuánto cuesta un proyecto?",
+            "a": "Depende del alcance, pero siempre recibes un presupuesto cerrado por fases antes de empezar. Puedes parar al final de cualquier fase."
+          },
+          {
+            "q": "No sé exactamente lo que necesito. ¿Podéis ayudarme?",
+            "a": "Para eso está la primera llamada. Nos cuentas cómo trabajáis hoy y te decimos qué merece la pena mejorar, y qué no."
+          },
+          {
+            "q": "¿Qué pasa con la privacidad de mis datos?",
+            "a": "Procesamos la información de forma pseudoanónima: la IA trabaja sin identificar a las personas, y los datos son siempre de tu empresa."
+          },
+          {
+            "q": "¿Tengo que cambiar las herramientas que ya uso?",
+            "a": "No necesariamente. Siempre que se puede, nos conectamos a lo que ya tienes: CRM, ERP, hojas de cálculo o correo."
+          },
+          {
+            "q": "¿Trabajáis en remoto?",
+            "a": "Sí, trabajamos en remoto desde España, con reuniones por videollamada y visitas presenciales cuando el proyecto lo pide."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Hablemos de tu empresa",
+        "text": "Escríbenos contando brevemente a qué te dedicas y qué te gustaría mejorar. Te respondemos en menos de 48 horas laborables.",
+        "cta": "Escríbenos",
+        "subject": "Quiero mejorar los procesos de mi empresa"
+      },
+      "footer": {
+        "founder": "Fundada por"
+      },
+      "navCta": "Diagnóstico gratuito",
+      "chat": {
+        "title": "Asistente de dirección",
+        "badge": "Datos pseudoanonimizados",
+        "question": "¿Qué clientes han bajado sus pedidos este trimestre?",
+        "answer": "Tres clientes han reducido pedidos más de un 20 %. Te recomiendo que el equipo los contacte esta semana.",
+        "zones": ["Zona norte", "Zona centro", "Zona este"],
+        "note": "La IA nunca ve nombres ni datos personales: solo identificadores.",
+        "label": "Ejemplo de conversación con el asistente de dirección"
+      },
+      "chip": "Te atiende directamente",
+      "stats": [
+        {
+          "n": "20+",
+          "l": "años de ingeniería"
+        },
+        {
+          "n": "7",
+          "l": "sectores, de radar a fintech"
+        },
+        {
+          "n": "2M+",
+          "l": "usuarios en sistemas construidos"
+        },
+        {
+          "n": "1",
+          "l": "interlocutor, de principio a fin"
+        }
+      ],
+      "kickers": {
+        "services": "qué hacemos",
+        "process": "cómo trabajamos",
+        "case": "caso real",
+        "faq": "preguntas",
+        "contact": "hablemos"
+      }
+    },
+    "ca": {
+      "langName": "Català",
+      "meta": {
+        "title": "The Solid Chain · Consultoria de processos amb IA per a pimes",
+        "description": "The Solid Chain ajuda les pimes a millorar el seu embut de vendes, consolidar la informació i gestionar clients i preus de manera intel·ligent, amb dades i IA."
+      },
+      "nav": [
+        {
+          "id": "services",
+          "label": "Serveis"
+        },
+        {
+          "id": "process",
+          "label": "Com treballem"
+        },
+        {
+          "id": "case",
+          "label": "Cas real"
+        },
+        {
+          "id": "about",
+          "label": "Qui som"
+        },
+        {
+          "id": "faq",
+          "label": "Preguntes"
+        }
+      ],
+      "hero": {
+        "kicker": "consultoria de processos amb IA per a pimes",
+        "title": ["Programari sòlid.", "IA amb cap.", "Tracte de tu a tu."],
+        "lead": "Fa més de 20 anys que construïm sistemes que no poden fallar. Ara posem aquesta experiència, i la intel·ligència artificial, al servei de la teva pime: més vendes, preus a l'instant i decisions amb dades, amb la teva informació sempre protegida.",
+        "cta": "Demana el teu diagnòstic gratuït",
+        "secondary": "Coneix el cas real"
+      },
+      "services": {
+        "title": "Processos comercials que no deixen escapar vendes.",
+        "intro": "Millorem els processos que més pesen en una pime. Comencem per entendre com treballeu avui i només hi afegim la tecnologia que calgui.",
+        "items": [
+          {
+            "title": "Embut de vendes",
+            "text": "Seguiment de cada oportunitat de principi a fi: recordatoris, resum de cada conversa i avisos quan un client fa massa temps que no en sap res. Ningú es queda pel camí."
+          },
+          {
+            "title": "Captura i consolidació d'informació",
+            "text": "Reunim en una única font fiable les dades repartides entre correus, fulls de càlcul, CRM i ERP, i les processem amb IA de manera pseudoanònima."
+          },
+          {
+            "title": "Gestió intel·ligent de clients",
+            "text": "Una fitxa viva de cada client amb el seu historial, les seves necessitats i el seu potencial. El teu equip sap amb qui parlar, quan i de què."
+          },
+          {
+            "title": "Gestió intel·ligent de preus",
+            "text": "El teu equip comercial calcula el preu final a l'instant, amb les teves regles, marges i condicions, sense esperar que màrqueting o direcció responguin."
+          }
+        ]
+      },
+      "process": {
+        "title": "Com treballem",
+        "intro": "Un procés senzill i transparent, perquè sàpigues en tot moment què s'està fent i quant costa.",
+        "steps": [
+          {
+            "title": "Diagnòstic",
+            "text": "Una primera trucada gratuïta per entendre el teu negoci, els teus processos i quin resultat esperes."
+          },
+          {
+            "title": "Proposta",
+            "text": "Abast, terminis i preu per escrit, dividit en fases. Sense lletra petita."
+          },
+          {
+            "title": "Pilot i lliuraments",
+            "text": "Comencem pel que té més impacte i veus avenços reals cada poques setmanes."
+          },
+          {
+            "title": "Posada en marxa i suport",
+            "text": "Formem el teu equip, ho documentem tot i continuem al teu costat quan ho necessitis."
+          }
+        ]
+      },
+      "case": {
+        "title": "Cas real",
+        "intro": "Una pime amb equip comercial propi. En mantenim el nom en confidencialitat.",
+        "problemTitle": "El problema",
+        "problem": [
+          "Els comercials perdien el fil d'alguns clients i no recordaven bé el que s'havia parlat a cada conversa.",
+          "Per donar un preu final sempre l'havien de demanar a màrqueting, i la venda es quedava esperant."
+        ],
+        "solutionTitle": "El que vam fer",
+        "solution": [
+          "Vam recopilar totes les dades comercials en un únic lloc i les vam processar amb IA de manera pseudoanònima.",
+          "Seguiment de cada client amb el resum de cada conversa sempre a mà.",
+          "Càlcul del preu final a l'instant, pel mateix comercial.",
+          "Un xat amb IA perquè el CEO consulti dades avançades sense dependre de ningú."
+        ],
+        "resultTitle": "El resultat",
+        "result": [
+          "Cap client queda oblidat: el sistema avisa a temps.",
+          "Preus a l'instant, sense anades i vingudes amb màrqueting.",
+          "Direcció amb respostes en segons."
+        ],
+        "nextTitle": "La teva empresa és la següent?",
+        "nextText": "Si el teu equip comercial perd temps buscant dades, esperant preus o recordant converses, parlem-ne.",
+        "nextCta": "Demana el teu diagnòstic gratuït"
+      },
+      "about": {
+        "kicker": "qui hi ha al darrere",
+        "title": "Parles amb qui construeix la teva solució.",
+        "text": "He treballat en radar de vigilància aèria a INDRA, televisió IP a Nokia, antipirateria a Irdeto i Verimatrix, videojocs amb milions de jugadors a Social Point i Outfit7, i tecnologia financera. Aquest rigor és el que aplico a la teva empresa.",
+        "badges": [
+          "🔒 Dades pseudoanonimitzades",
+          "🇪🇺 RGPD",
+          "🧠 IA aplicada",
+          "🤝 Sense intermediaris"
+        ],
+        "founderRole": "Fundador",
+        "founderSub": "Enginyer informàtic, UAM",
+        "founderLabel": "Més sobre mi a robertocano.es"
+      },
+      "faq": {
+        "title": "Preguntes freqüents",
+        "items": [
+          {
+            "q": "Quant costa un projecte?",
+            "a": "Depèn de l'abast, però sempre reps un pressupost tancat per fases abans de començar. Pots aturar-te al final de qualsevol fase."
+          },
+          {
+            "q": "No sé exactament què necessito. Em podeu ajudar?",
+            "a": "Per això serveix la primera trucada. Ens expliques com treballeu avui i et diem què val la pena millorar, i què no."
+          },
+          {
+            "q": "Què passa amb la privacitat de les meves dades?",
+            "a": "Processem la informació de manera pseudoanònima: la IA treballa sense identificar les persones, i les dades són sempre de la teva empresa."
+          },
+          {
+            "q": "He de canviar les eines que ja faig servir?",
+            "a": "No necessàriament. Sempre que es pot, ens connectem al que ja tens: CRM, ERP, fulls de càlcul o correu."
+          },
+          {
+            "q": "Treballeu en remot?",
+            "a": "Sí, treballem en remot des d'Espanya, amb reunions per videotrucada i visites presencials quan el projecte ho demana."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Parlem de la teva empresa",
+        "text": "Escriu-nos explicant breument a què et dediques i què t'agradaria millorar. Et responem en menys de 48 hores laborables.",
+        "cta": "Escriu-nos",
+        "subject": "Vull millorar els processos de la meva empresa"
+      },
+      "footer": {
+        "founder": "Fundada per"
+      },
+      "navCta": "Diagnòstic gratuït",
+      "chat": {
+        "title": "Assistent de direcció",
+        "badge": "Dades pseudoanonimitzades",
+        "question": "Quins clients han reduït les comandes aquest trimestre?",
+        "answer": "Tres clients han reduït les comandes més d'un 20 %. Et recomano que l'equip els contacti aquesta setmana.",
+        "zones": ["Zona nord", "Zona centre", "Zona est"],
+        "note": "La IA mai no veu noms ni dades personals: només identificadors.",
+        "label": "Exemple de conversa amb l'assistent de direcció"
+      },
+      "chip": "T'atén directament",
+      "stats": [
+        {
+          "n": "20+",
+          "l": "anys d'enginyeria"
+        },
+        {
+          "n": "7",
+          "l": "sectors, del radar a la fintech"
+        },
+        {
+          "n": "2M+",
+          "l": "usuaris en sistemes construïts"
+        },
+        {
+          "n": "1",
+          "l": "interlocutor, de principi a fi"
+        }
+      ],
+      "kickers": {
+        "services": "què fem",
+        "process": "com treballem",
+        "case": "cas real",
+        "faq": "preguntes",
+        "contact": "parlem"
+      }
+    },
+    "en": {
+      "langName": "English",
+      "meta": {
+        "title": "The Solid Chain · AI-driven process consulting for SMEs",
+        "description": "The Solid Chain helps small and mid-sized businesses improve their sales funnel, consolidate their data and manage customers and pricing intelligently, with data and AI."
+      },
+      "nav": [
+        {
+          "id": "services",
+          "label": "Services"
+        },
+        {
+          "id": "process",
+          "label": "How we work"
+        },
+        {
+          "id": "case",
+          "label": "Case study"
+        },
+        {
+          "id": "about",
+          "label": "About"
+        },
+        {
+          "id": "faq",
+          "label": "FAQ"
+        }
+      ],
+      "hero": {
+        "kicker": "AI-driven process consulting for SMEs",
+        "title": ["Solid software.", "Sensible AI.", "A personal touch."],
+        "lead": "We have spent over 20 years building systems that cannot fail. Now we put that experience, and artificial intelligence, to work for your business: more sales, instant pricing and data-driven decisions, with your information always protected.",
+        "cta": "Book your free assessment",
+        "secondary": "See the case study"
+      },
+      "services": {
+        "title": "Sales processes that don't let deals slip away.",
+        "intro": "We improve the processes that weigh most on a small business. We start by understanding how you work today, and only add the technology you actually need.",
+        "items": [
+          {
+            "title": "Sales funnel",
+            "text": "Every opportunity tracked end to end: reminders, a summary of every conversation and alerts when a customer has gone quiet for too long. Nobody gets left behind."
+          },
+          {
+            "title": "Data capture and consolidation",
+            "text": "We bring the data scattered across emails, spreadsheets, CRM and ERP into a single reliable source, and process it with AI in a pseudonymised way."
+          },
+          {
+            "title": "Smart customer management",
+            "text": "A living profile for every customer, with their history, needs and potential. Your team knows who to talk to, when, and about what."
+          },
+          {
+            "title": "Smart pricing",
+            "text": "Your sales team works out the final price on the spot, using your rules, margins and terms, without waiting for marketing or management to reply."
+          }
+        ]
+      },
+      "process": {
+        "title": "How we work",
+        "intro": "A simple, transparent process, so you always know what is being done and what it costs.",
+        "steps": [
+          {
+            "title": "Diagnosis",
+            "text": "A free first call to understand your business, your processes and the outcome you expect."
+          },
+          {
+            "title": "Proposal",
+            "text": "Scope, timeline and price in writing, split into phases. No small print."
+          },
+          {
+            "title": "Pilot and deliveries",
+            "text": "We start with what has the most impact, and you see real progress every few weeks."
+          },
+          {
+            "title": "Launch and support",
+            "text": "We train your team, document everything and stay by your side whenever you need us."
+          }
+        ]
+      },
+      "case": {
+        "title": "Case study",
+        "intro": "A small business with its own sales team. Its name is kept confidential.",
+        "problemTitle": "The problem",
+        "problem": [
+          "Sales reps lost track of some customers and could not remember what had been said in each conversation.",
+          "To give a final price they always had to ask marketing, and the sale was left waiting."
+        ],
+        "solutionTitle": "What we did",
+        "solution": [
+          "We gathered all the sales data in one place and processed it with AI in a pseudonymised way.",
+          "Follow-up on every customer, with a summary of each conversation always at hand.",
+          "Final prices calculated on the spot by the sales rep.",
+          "An AI chat so the CEO can query advanced data without depending on anyone."
+        ],
+        "resultTitle": "The outcome",
+        "result": [
+          "No customer is forgotten: the system flags them in time.",
+          "Prices on the spot, without back-and-forth with marketing.",
+          "Management gets answers in seconds."
+        ],
+        "nextTitle": "Is your business next?",
+        "nextText": "If your sales team loses time hunting for data, waiting for prices or trying to remember conversations, let's talk.",
+        "nextCta": "Book your free assessment"
+      },
+      "about": {
+        "kicker": "who's behind it",
+        "title": "You talk to the person who builds your solution.",
+        "text": "I have worked on air surveillance radar at INDRA, IP television at Nokia, anti-piracy at Irdeto and Verimatrix, video games with millions of players at Social Point and Outfit7, and financial technology. That same rigour is what I bring to your business.",
+        "badges": [
+          "🔒 Pseudonymised data",
+          "🇪🇺 GDPR",
+          "🧠 Applied AI",
+          "🤝 No middlemen"
+        ],
+        "founderRole": "Founder",
+        "founderSub": "Computer engineer, UAM",
+        "founderLabel": "More about me at robertocano.es"
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "How much does a project cost?",
+            "a": "It depends on the scope, but you always get a fixed quote per phase before we start. You can stop at the end of any phase."
+          },
+          {
+            "q": "I'm not sure exactly what I need. Can you help?",
+            "a": "That is what the first call is for. Tell us how you work today and we will tell you what is worth improving, and what is not."
+          },
+          {
+            "q": "What about the privacy of my data?",
+            "a": "We process information in a pseudonymised way: the AI works without identifying individuals, and the data always belongs to your company."
+          },
+          {
+            "q": "Do I have to change the tools I already use?",
+            "a": "Not necessarily. Whenever possible we connect to what you already have: CRM, ERP, spreadsheets or email."
+          },
+          {
+            "q": "Do you work remotely?",
+            "a": "Yes, we work remotely from Spain, with video calls and on-site visits when the project calls for it."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Let's talk about your business",
+        "text": "Write to us with a short note on what your business does and what you would like to improve. We reply within 48 working hours.",
+        "cta": "Email us",
+        "subject": "I want to improve my company's processes"
+      },
+      "footer": {
+        "founder": "Founded by"
+      },
+      "navCta": "Free assessment",
+      "chat": {
+        "title": "Management assistant",
+        "badge": "Pseudonymised data",
+        "question": "Which customers have cut their orders this quarter?",
+        "answer": "Three customers have cut their orders by more than 20%. I suggest the team contacts them this week.",
+        "zones": ["North", "Central", "East"],
+        "note": "The AI never sees names or personal data: only identifiers.",
+        "label": "Example conversation with the management assistant"
+      },
+      "chip": "Works with you directly",
+      "stats": [
+        {
+          "n": "20+",
+          "l": "years of engineering"
+        },
+        {
+          "n": "7",
+          "l": "industries, from radar to fintech"
+        },
+        {
+          "n": "2M+",
+          "l": "users on systems we built"
+        },
+        {
+          "n": "1",
+          "l": "point of contact, start to finish"
+        }
+      ],
+      "kickers": {
+        "services": "what we do",
+        "process": "how we work",
+        "case": "case study",
+        "faq": "questions",
+        "contact": "let's talk"
+      }
+    }
   }
 }
