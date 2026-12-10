@@ -22,7 +22,6 @@ const fs = require("fs");
 const path = require("path");
 
 const CONTENT_PATH = path.join(__dirname, "content.json");
-const SECTION_IDS = ["services", "process", "case", "about", "faq"];
 
 /** HTML-escape a value before interpolating it into markup. */
 function esc(value) {
@@ -54,11 +53,13 @@ function langHref(shared, lang, target) {
   return `${root}${target}/`;
 }
 
+function kicker(text) {
+  return `<p class="kicker">// ${esc(text)}</p>`;
+}
+
 function renderHeader(t, shared, lang, root) {
   const links = t.nav
-    .map(
-      (label, i) => `<li><a href="#${SECTION_IDS[i]}">${esc(label)}</a></li>`,
-    )
+    .map((item) => `<li><a href="#${esc(item.id)}">${esc(item.label)}</a></li>`)
     .join("\n");
   const langs = shared.languages
     .map((code) => {
@@ -68,7 +69,7 @@ function renderHeader(t, shared, lang, root) {
     .join("\n");
   return `<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top"><img src="${root}assets/tsc-logo-dark.svg" alt="" width="40" height="40" /><span>The Solid Chain</span></a>
+    <a class="brand" href="#top"><img src="${root}assets/tsc-logo.svg" alt="" width="44" height="44" /><span>The Solid Chain</span></a>
     <nav class="main-nav" aria-label="Menu">
       <ul>
 ${indent(links, 8)}
@@ -77,43 +78,104 @@ ${indent(links, 8)}
     <nav class="langs" aria-label="Language">
 ${indent(langs, 6)}
     </nav>
-    <a class="btn btn-small" href="#contact">${esc(t.contact.cta)}</a>
+    <a class="btn btn-small" href="#contact">${esc(t.navCta)}</a>
   </div>
 </header>`;
 }
 
-function renderHero(t) {
-  const tiles = t.trust
+function renderChat(t, shared) {
+  const c = t.chat;
+  const rows = shared.chatRows
+    .map(
+      ([id, pct], i) => `<tr>
+  <td><span class="id">${esc(id)}</span></td>
+  <td>${esc(c.zones[i])}</td>
+  <td class="down">${esc(pct)}</td>
+</tr>`,
+    )
+    .join("\n");
+  return `<div class="demo">
+  <figure class="chat" aria-label="${esc(c.label)}">
+    <div class="chat-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>${esc(c.title)}</span>
+      <span class="shield">🔒 ${esc(c.badge)}</span>
+    </div>
+    <div class="chat-body">
+      <p class="q">${esc(c.question)}</p>
+      <div class="a">
+        <p>${esc(c.answer)}</p>
+        <table>
+          <tbody>
+${indent(rows, 12)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figcaption>ⓘ ${esc(c.note)}</figcaption>
+  </figure>
+  <a class="chip" href="#about">
+    <span class="avatar" aria-hidden="true">${esc(shared.founder.initials)}</span>
+    <span><b>${esc(shared.founder.name)}</b>${esc(t.chip)}</span>
+  </a>
+</div>`;
+}
+
+function renderHero(t, shared) {
+  const [a, b, c] = t.hero.title;
+  const stats = t.stats
     .map(
       (x) => `<li>
-  <span class="n">${esc(x.n)}</span>
-  <span class="l">${esc(x.l)}</span>
+  <b>${esc(x.n)}</b>
+  <span>${esc(x.l)}</span>
 </li>`,
     )
     .join("\n");
   return `<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      ${kicker(t.hero.kicker)}
+      <h1>${esc(a)} <span>${esc(b)}</span> ${esc(c)}</h1>
+      <p class="lead">${esc(t.hero.lead)}</p>
+      <p class="actions">
+        <a class="btn" href="#contact">${esc(t.hero.cta)}</a>
+        <a class="btn btn-ghost" href="#case">${esc(t.hero.secondary)} →</a>
+      </p>
+    </div>
+${indent(renderChat(t, shared), 4)}
+  </div>
   <div class="wrap">
-    <p class="eyebrow">${esc(t.hero.eyebrow)}</p>
-    <h1>${esc(t.hero.title)}</h1>
-    <p class="lead">${esc(t.hero.lead)}</p>
-    <p class="actions">
-      <a class="btn" href="#contact">${esc(t.hero.cta)}</a>
-      <a class="btn btn-ghost" href="#services">${esc(t.hero.secondary)}</a>
-    </p>
-    <ul class="trust">
-${indent(tiles, 6)}
+    <ul class="stats">
+${indent(stats, 6)}
     </ul>
   </div>
 </section>`;
 }
 
-function sectionHead(title, intro) {
-  return `<h2>${esc(title)}</h2>
-<p class="intro">${esc(intro)}</p>`;
+function renderAbout(t, shared) {
+  const a = t.about;
+  const badges = a.badges.map((x) => `<li>${esc(x)}</li>`).join("\n");
+  return `<section class="section" id="about">
+  <div class="wrap about">
+    <div class="photo">
+      <span class="initials" aria-hidden="true">${esc(shared.founder.initials)}</span>
+      <p class="sig"><b>${esc(shared.founder.name)}</b> · <span>${esc(a.founderRole)}</span><br />${esc(a.founderSub)}</p>
+    </div>
+    <div>
+      ${kicker(a.kicker)}
+      <h2>${esc(a.title)}</h2>
+      <p class="text">${esc(a.text)}</p>
+      <ul class="badges">
+${indent(badges, 8)}
+      </ul>
+      <p><a href="${esc(shared.founder.url)}">${esc(a.founderLabel)} →</a></p>
+    </div>
+  </div>
+</section>`;
 }
 
-function renderServices(services) {
-  const cards = services.items
+function renderServices(t) {
+  const cards = t.services.items
     .map(
       (s, i) => `<article class="card">
   <span class="num">0${i + 1}</span>
@@ -122,26 +184,20 @@ function renderServices(services) {
 </article>`,
     )
     .join("\n");
-  const h = services.highlight;
   return `<section class="section" id="services">
   <div class="wrap">
-${indent(sectionHead(services.title, services.intro), 4)}
+    ${kicker(t.kickers.services)}
+    <h2>${esc(t.services.title)}</h2>
+    <p class="intro">${esc(t.services.intro)}</p>
     <div class="cards">
 ${indent(cards, 6)}
-    </div>
-    <div class="highlight">
-      <div>
-        <h3>${esc(h.title)}</h3>
-        <p>${esc(h.text)}</p>
-      </div>
-      <p class="example">${esc(h.example)}</p>
     </div>
   </div>
 </section>`;
 }
 
-function renderProcess(proc) {
-  const steps = proc.steps
+function renderProcess(t) {
+  const steps = t.process.steps
     .map(
       (s) => `<li>
   <h3>${esc(s.title)}</h3>
@@ -151,7 +207,9 @@ function renderProcess(proc) {
     .join("\n");
   return `<section class="section section-alt" id="process">
   <div class="wrap">
-${indent(sectionHead(proc.title, proc.intro), 4)}
+    ${kicker(t.kickers.process)}
+    <h2>${esc(t.process.title)}</h2>
+    <p class="intro">${esc(t.process.intro)}</p>
     <ol class="steps">
 ${indent(steps, 6)}
     </ol>
@@ -169,7 +227,8 @@ ${indent(lis, 4)}
 </div>`;
 }
 
-function renderCase(c) {
+function renderCase(t) {
+  const c = t.case;
   const cols = [
     renderCaseColumn("problem", c.problemTitle, c.problem),
     renderCaseColumn("solution", c.solutionTitle, c.solution),
@@ -177,7 +236,9 @@ function renderCase(c) {
   ].join("\n");
   return `<section class="section" id="case">
   <div class="wrap">
-${indent(sectionHead(c.title, c.intro), 4)}
+    ${kicker(t.kickers.case)}
+    <h2>${esc(c.title)}</h2>
+    <p class="intro">${esc(c.intro)}</p>
     <div class="case">
 ${indent(cols, 6)}
     </div>
@@ -192,26 +253,8 @@ ${indent(cols, 6)}
 </section>`;
 }
 
-function renderAbout(about, shared, root) {
-  const paras = about.text.map((x) => `<p>${esc(x)}</p>`).join("\n");
-  return `<section class="section section-dark" id="about">
-  <div class="wrap about">
-    <div>
-      <h2>${esc(about.title)}</h2>
-${indent(paras, 6)}
-    </div>
-    <aside class="founder">
-      <img src="${root}assets/tsc-logo.svg" alt="" width="72" height="72" />
-      <p class="founder-name">${esc(shared.founder.name)}</p>
-      <p class="founder-role">${esc(about.founderRole)}</p>
-      <a href="${esc(shared.founder.url)}">${esc(about.founderLabel)} →</a>
-    </aside>
-  </div>
-</section>`;
-}
-
-function renderFaq(faq) {
-  const items = faq.items
+function renderFaq(t) {
+  const items = t.faq.items
     .map(
       (i) => `<details>
   <summary>${esc(i.q)}</summary>
@@ -219,21 +262,24 @@ function renderFaq(faq) {
 </details>`,
     )
     .join("\n");
-  return `<section class="section" id="faq">
+  return `<section class="section section-alt" id="faq">
   <div class="wrap narrow">
-    <h2>${esc(faq.title)}</h2>
+    ${kicker(t.kickers.faq)}
+    <h2>${esc(t.faq.title)}</h2>
 ${indent(items, 4)}
   </div>
 </section>`;
 }
 
-function renderContact(contact, shared) {
+function renderContact(t, shared) {
+  const c = t.contact;
   return `<section class="section contact" id="contact">
   <div class="wrap narrow">
-    <h2>${esc(contact.title)}</h2>
-    <p class="intro">${esc(contact.text)}</p>
+    ${kicker(t.kickers.contact)}
+    <h2>${esc(c.title)}</h2>
+    <p class="intro">${esc(c.text)}</p>
     <p class="actions">
-      <a class="btn" href="${esc(mailto(shared.email, contact.subject))}">${esc(contact.cta)}</a>
+      <a class="btn" href="${esc(mailto(shared.email, c.subject))}">${esc(c.cta)}</a>
     </p>
     <p class="email"><a href="mailto:${esc(shared.email)}">${esc(shared.email)}</a></p>
   </div>
@@ -263,7 +309,6 @@ function pageUrl(shared, code) {
 function render(content, lang) {
   const { shared } = content;
   const t = content.i18n[lang];
-  t.case.nextCta = t.hero.cta;
   const root = lang === shared.defaultLang ? "" : "../";
   const alternates = shared.languages
     .map(
@@ -275,17 +320,21 @@ function render(content, lang) {
     ])
     .join("\n");
   const body = [
-    renderHeader(t, shared, lang, root),
+    `<div class="top">`,
+    indent(
+      [renderHeader(t, shared, lang, root), renderHero(t, shared)].join("\n"),
+      2,
+    ),
+    `</div>`,
     `<main>`,
     indent(
       [
-        renderHero(t),
-        renderServices(t.services),
-        renderProcess(t.process),
-        renderCase(t.case),
-        renderAbout(t.about, shared, root),
-        renderFaq(t.faq),
-        renderContact(t.contact, shared),
+        renderAbout(t, shared),
+        renderServices(t),
+        renderProcess(t),
+        renderCase(t),
+        renderFaq(t),
+        renderContact(t, shared),
       ].join("\n"),
       2,
     ),
@@ -306,6 +355,7 @@ ${indent(alternates, 4)}
     <link rel="icon" type="image/png" sizes="32x32" href="${root}favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="${root}favicon-16.png" />
     <link rel="apple-touch-icon" href="${root}apple-touch-icon.png" />
+    <link rel="preload" href="${root}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${root}styles.css" />
   </head>
   <body>

@@ -15,62 +15,129 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="#top"><img src="../assets/tsc-logo-dark.svg" alt="" width="40" height="40" /><span>The Solid Chain</span></a>
-        <nav class="main-nav" aria-label="Menu">
-          <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#process">How we work</a></li>
-            <li><a href="#case">Case study</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </nav>
-        <nav class="langs" aria-label="Language">
-          <a href="../" hreflang="es" lang="es" title="Español">ES</a>
-          <a href="../ca/" hreflang="ca" lang="ca" title="Català">CA</a>
-          <a href="../en/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
-        </nav>
-        <a class="btn btn-small" href="#contact">Email us</a>
-      </div>
-    </header>
-    <main>
+    <div class="top">
+      <header class="site-header">
+        <div class="wrap header-inner">
+          <a class="brand" href="#top"><img src="../assets/tsc-logo.svg" alt="" width="44" height="44" /><span>The Solid Chain</span></a>
+          <nav class="main-nav" aria-label="Menu">
+            <ul>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#process">How we work</a></li>
+              <li><a href="#case">Case study</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </nav>
+          <nav class="langs" aria-label="Language">
+            <a href="../" hreflang="es" lang="es" title="Español">ES</a>
+            <a href="../ca/" hreflang="ca" lang="ca" title="Català">CA</a>
+            <a href="../en/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+          </nav>
+          <a class="btn btn-small" href="#contact">Free assessment</a>
+        </div>
+      </header>
       <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">// AI-driven process consulting for SMEs</p>
+            <h1>Solid software. <span>Sensible AI.</span> A personal touch.</h1>
+            <p class="lead">We have spent over 20 years building systems that cannot fail. Now we put that experience, and artificial intelligence, to work for your business: more sales, instant pricing and data-driven decisions, with your information always protected.</p>
+            <p class="actions">
+              <a class="btn" href="#contact">Book your free assessment</a>
+              <a class="btn btn-ghost" href="#case">See the case study →</a>
+            </p>
+          </div>
+          <div class="demo">
+            <figure class="chat" aria-label="Example conversation with the management assistant">
+              <div class="chat-bar">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Management assistant</span>
+                <span class="shield">🔒 Pseudonymised data</span>
+              </div>
+              <div class="chat-body">
+                <p class="q">Which customers have cut their orders this quarter?</p>
+                <div class="a">
+                  <p>Three customers have cut their orders by more than 20%. I suggest the team contacts them this week.</p>
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td><span class="id">CLI-7F3A</span></td>
+                        <td>North</td>
+                        <td class="down">−34 %</td>
+                      </tr>
+                      <tr>
+                        <td><span class="id">CLI-21C9</span></td>
+                        <td>Central</td>
+                        <td class="down">−27 %</td>
+                      </tr>
+                      <tr>
+                        <td><span class="id">CLI-B04E</span></td>
+                        <td>East</td>
+                        <td class="down">−21 %</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <figcaption>ⓘ The AI never sees names or personal data: only identifiers.</figcaption>
+            </figure>
+            <a class="chip" href="#about">
+              <span class="avatar" aria-hidden="true">RC</span>
+              <span><b>Roberto Cano</b>Works with you directly</span>
+            </a>
+          </div>
+        </div>
         <div class="wrap">
-          <p class="eyebrow">AI-driven process consulting for SMEs</p>
-          <h1>Sell more and decide better with your own data.</h1>
-          <p class="lead">We help small and mid-sized businesses improve their sales processes with data and artificial intelligence: no customer falls through the cracks, your team quotes prices on the spot, and management gets answers without waiting for a report.</p>
-          <p class="actions">
-            <a class="btn" href="#contact">Tell us about your business</a>
-            <a class="btn btn-ghost" href="#services">See services</a>
-          </p>
-          <ul class="trust">
+          <ul class="stats">
             <li>
-              <span class="n">20+</span>
-              <span class="l">years building demanding software</span>
+              <b>20+</b>
+              <span>years of engineering</span>
             </li>
             <li>
-              <span class="n">AI</span>
-              <span class="l">on pseudonymised data</span>
+              <b>7</b>
+              <span>industries, from radar to fintech</span>
             </li>
             <li>
-              <span class="n">1</span>
-              <span class="l">technical point of contact, start to finish</span>
+              <b>2M+</b>
+              <span>users on systems we built</span>
             </li>
             <li>
-              <span class="n">30 min</span>
-              <span class="l">free first call, no strings attached</span>
+              <b>1</b>
+              <span>point of contact, start to finish</span>
             </li>
           </ul>
         </div>
       </section>
+    </div>
+    <main>
+      <section class="section" id="about">
+        <div class="wrap about">
+          <div class="photo">
+            <span class="initials" aria-hidden="true">RC</span>
+            <p class="sig"><b>Roberto Cano</b> · <span>Founder</span><br />Computer engineer, UAM</p>
+          </div>
+          <div>
+            <p class="kicker">// who&#39;s behind it</p>
+            <h2>You talk to the person who builds your solution.</h2>
+            <p class="text">I have worked on air surveillance radar at INDRA, IP television at Nokia, anti-piracy at Irdeto and Verimatrix, video games with millions of players at Social Point and Outfit7, and financial technology. That same rigour is what I bring to your business.</p>
+            <ul class="badges">
+              <li>🔒 Pseudonymised data</li>
+              <li>🇪🇺 GDPR</li>
+              <li>🧠 Applied AI</li>
+              <li>🤝 No middlemen</li>
+            </ul>
+            <p><a href="https://robertocano.es">More about me at robertocano.es →</a></p>
+          </div>
+        </div>
+      </section>
       <section class="section" id="services">
         <div class="wrap">
-          <h2>What we do</h2>
+          <p class="kicker">// what we do</p>
+          <h2>Sales processes that don&#39;t let deals slip away.</h2>
           <p class="intro">We improve the processes that weigh most on a small business. We start by understanding how you work today, and only add the technology you actually need.</p>
           <div class="cards">
             <article class="card">
@@ -94,17 +161,11 @@
               <p>Your sales team works out the final price on the spot, using your rules, margins and terms, without waiting for marketing or management to reply.</p>
             </article>
           </div>
-          <div class="highlight">
-            <div>
-              <h3>And for management, an AI assistant</h3>
-              <p>Ask your data questions in plain language and get the answer in seconds, without asking anyone for a report.</p>
-            </div>
-            <p class="example">“Which customers have cut their orders this quarter, and who manages them?”</p>
-          </div>
         </div>
       </section>
       <section class="section section-alt" id="process">
         <div class="wrap">
+          <p class="kicker">// how we work</p>
           <h2>How we work</h2>
           <p class="intro">A simple, transparent process, so you always know what is being done and what it costs.</p>
           <ol class="steps">
@@ -129,6 +190,7 @@
       </section>
       <section class="section" id="case">
         <div class="wrap">
+          <p class="kicker">// case study</p>
           <h2>Case study</h2>
           <p class="intro">A small business with its own sales team. Its name is kept confidential.</p>
           <div class="case">
@@ -162,27 +224,13 @@
               <h3>Is your business next?</h3>
               <p>If your sales team loses time hunting for data, waiting for prices or trying to remember conversations, let&#39;s talk.</p>
             </div>
-            <a class="btn" href="#contact">Tell us about your business</a>
+            <a class="btn" href="#contact">Book your free assessment</a>
           </div>
         </div>
       </section>
-      <section class="section section-dark" id="about">
-        <div class="wrap about">
-          <div>
-            <h2>About us</h2>
-            <p>The Solid Chain is a consultancy founded by Roberto Cano, a software engineer with over 20 years of experience in systems where failure is not an option: air surveillance radar, content streaming and protection, video games with millions of players, and financial technology.</p>
-            <p>We now put that experience at the service of small businesses that want to use their data and AI with common sense: solid solutions that respect privacy and fit each business.</p>
-          </div>
-          <aside class="founder">
-            <img src="../assets/tsc-logo.svg" alt="" width="72" height="72" />
-            <p class="founder-name">Roberto Cano</p>
-            <p class="founder-role">Founder</p>
-            <a href="https://robertocano.es">Meet Roberto at robertocano.es →</a>
-          </aside>
-        </div>
-      </section>
-      <section class="section" id="faq">
+      <section class="section section-alt" id="faq">
         <div class="wrap narrow">
+          <p class="kicker">// questions</p>
           <h2>Frequently asked questions</h2>
           <details>
             <summary>How much does a project cost?</summary>
@@ -208,6 +256,7 @@
       </section>
       <section class="section contact" id="contact">
         <div class="wrap narrow">
+          <p class="kicker">// let&#39;s talk</p>
           <h2>Let&#39;s talk about your business</h2>
           <p class="intro">Write to us with a short note on what your business does and what you would like to improve. We reply within 48 working hours.</p>
           <p class="actions">

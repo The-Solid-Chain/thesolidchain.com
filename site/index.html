@@ -15,62 +15,129 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="#top"><img src="assets/tsc-logo-dark.svg" alt="" width="40" height="40" /><span>The Solid Chain</span></a>
-        <nav class="main-nav" aria-label="Menu">
-          <ul>
-            <li><a href="#services">Servicios</a></li>
-            <li><a href="#process">Cómo trabajamos</a></li>
-            <li><a href="#case">Caso real</a></li>
-            <li><a href="#about">Quiénes somos</a></li>
-            <li><a href="#faq">Preguntas</a></li>
-          </ul>
-        </nav>
-        <nav class="langs" aria-label="Language">
-          <a href="./" hreflang="es" lang="es" title="Español" aria-current="page">ES</a>
-          <a href="ca/" hreflang="ca" lang="ca" title="Català">CA</a>
-          <a href="en/" hreflang="en" lang="en" title="English">EN</a>
-        </nav>
-        <a class="btn btn-small" href="#contact">Escríbenos</a>
-      </div>
-    </header>
-    <main>
+    <div class="top">
+      <header class="site-header">
+        <div class="wrap header-inner">
+          <a class="brand" href="#top"><img src="assets/tsc-logo.svg" alt="" width="44" height="44" /><span>The Solid Chain</span></a>
+          <nav class="main-nav" aria-label="Menu">
+            <ul>
+              <li><a href="#services">Servicios</a></li>
+              <li><a href="#process">Cómo trabajamos</a></li>
+              <li><a href="#case">Caso real</a></li>
+              <li><a href="#about">Quiénes somos</a></li>
+              <li><a href="#faq">Preguntas</a></li>
+            </ul>
+          </nav>
+          <nav class="langs" aria-label="Language">
+            <a href="./" hreflang="es" lang="es" title="Español" aria-current="page">ES</a>
+            <a href="ca/" hreflang="ca" lang="ca" title="Català">CA</a>
+            <a href="en/" hreflang="en" lang="en" title="English">EN</a>
+          </nav>
+          <a class="btn btn-small" href="#contact">Diagnóstico gratuito</a>
+        </div>
+      </header>
       <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">// consultoría de procesos con IA para pymes</p>
+            <h1>Software sólido. <span>IA con cabeza.</span> Trato de tú a tú.</h1>
+            <p class="lead">Llevamos más de 20 años construyendo sistemas que no pueden fallar. Ahora ponemos esa experiencia, y la inteligencia artificial, al servicio de tu pyme: más ventas, precios al momento y decisiones con datos, con tu información siempre protegida.</p>
+            <p class="actions">
+              <a class="btn" href="#contact">Pide tu diagnóstico gratuito</a>
+              <a class="btn btn-ghost" href="#case">Conoce el caso real →</a>
+            </p>
+          </div>
+          <div class="demo">
+            <figure class="chat" aria-label="Ejemplo de conversación con el asistente de dirección">
+              <div class="chat-bar">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Asistente de dirección</span>
+                <span class="shield">🔒 Datos pseudoanonimizados</span>
+              </div>
+              <div class="chat-body">
+                <p class="q">¿Qué clientes han bajado sus pedidos este trimestre?</p>
+                <div class="a">
+                  <p>Tres clientes han reducido pedidos más de un 20 %. Te recomiendo que el equipo los contacte esta semana.</p>
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td><span class="id">CLI-7F3A</span></td>
+                        <td>Zona norte</td>
+                        <td class="down">−34 %</td>
+                      </tr>
+                      <tr>
+                        <td><span class="id">CLI-21C9</span></td>
+                        <td>Zona centro</td>
+                        <td class="down">−27 %</td>
+                      </tr>
+                      <tr>
+                        <td><span class="id">CLI-B04E</span></td>
+                        <td>Zona este</td>
+                        <td class="down">−21 %</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <figcaption>ⓘ La IA nunca ve nombres ni datos personales: solo identificadores.</figcaption>
+            </figure>
+            <a class="chip" href="#about">
+              <span class="avatar" aria-hidden="true">RC</span>
+              <span><b>Roberto Cano</b>Te atiende directamente</span>
+            </a>
+          </div>
+        </div>
         <div class="wrap">
-          <p class="eyebrow">Consultoría de procesos con IA para pymes</p>
-          <h1>Vende más y decide mejor con tus propios datos.</h1>
-          <p class="lead">Ayudamos a pymes a mejorar sus procesos comerciales con datos e inteligencia artificial: que ningún cliente se quede olvidado, que tu equipo dé precio al momento y que dirección tenga respuestas sin esperar a un informe.</p>
-          <p class="actions">
-            <a class="btn" href="#contact">Cuéntanos tu caso</a>
-            <a class="btn btn-ghost" href="#services">Ver servicios</a>
-          </p>
-          <ul class="trust">
+          <ul class="stats">
             <li>
-              <span class="n">20+</span>
-              <span class="l">años construyendo software exigente</span>
+              <b>20+</b>
+              <span>años de ingeniería</span>
             </li>
             <li>
-              <span class="n">IA</span>
-              <span class="l">con datos pseudoanonimizados</span>
+              <b>7</b>
+              <span>sectores, de radar a fintech</span>
             </li>
             <li>
-              <span class="n">1</span>
-              <span class="l">interlocutor técnico, de principio a fin</span>
+              <b>2M+</b>
+              <span>usuarios en sistemas construidos</span>
             </li>
             <li>
-              <span class="n">30 min</span>
-              <span class="l">de primera llamada sin compromiso</span>
+              <b>1</b>
+              <span>interlocutor, de principio a fin</span>
             </li>
           </ul>
         </div>
       </section>
+    </div>
+    <main>
+      <section class="section" id="about">
+        <div class="wrap about">
+          <div class="photo">
+            <span class="initials" aria-hidden="true">RC</span>
+            <p class="sig"><b>Roberto Cano</b> · <span>Fundador</span><br />Ingeniero informático, UAM</p>
+          </div>
+          <div>
+            <p class="kicker">// quién está detrás</p>
+            <h2>Hablas con quien construye tu solución.</h2>
+            <p class="text">He trabajado en radar de vigilancia aérea en INDRA, televisión IP en Nokia, antipiratería en Irdeto y Verimatrix, videojuegos con millones de jugadores en Social Point y Outfit7, y tecnología financiera. Ese rigor es el que aplico a tu empresa.</p>
+            <ul class="badges">
+              <li>🔒 Datos pseudoanonimizados</li>
+              <li>🇪🇺 RGPD</li>
+              <li>🧠 IA aplicada</li>
+              <li>🤝 Sin intermediarios</li>
+            </ul>
+            <p><a href="https://robertocano.es">Más sobre mí en robertocano.es →</a></p>
+          </div>
+        </div>
+      </section>
       <section class="section" id="services">
         <div class="wrap">
-          <h2>Qué hacemos</h2>
+          <p class="kicker">// qué hacemos</p>
+          <h2>Procesos comerciales que no dejan escapar ventas.</h2>
           <p class="intro">Mejoramos los procesos que más pesan en una pyme. Empezamos por entender cómo trabajáis hoy y solo añadimos la tecnología que haga falta.</p>
           <div class="cards">
             <article class="card">
@@ -94,17 +161,11 @@
               <p>Tu equipo comercial calcula el precio final al momento, con tus reglas, márgenes y condiciones, sin esperar a que marketing o dirección respondan.</p>
             </article>
           </div>
-          <div class="highlight">
-            <div>
-              <h3>Y para dirección, un asistente con IA</h3>
-              <p>Pregunta a tus datos en lenguaje natural y obtén la respuesta en segundos, sin pedir informes a nadie.</p>
-            </div>
-            <p class="example">«¿Qué clientes han reducido sus pedidos este trimestre y quién los lleva?»</p>
-          </div>
         </div>
       </section>
       <section class="section section-alt" id="process">
         <div class="wrap">
+          <p class="kicker">// cómo trabajamos</p>
           <h2>Cómo trabajamos</h2>
           <p class="intro">Un proceso sencillo y transparente, para que sepas en todo momento qué se está haciendo y cuánto cuesta.</p>
           <ol class="steps">
@@ -129,6 +190,7 @@
       </section>
       <section class="section" id="case">
         <div class="wrap">
+          <p class="kicker">// caso real</p>
           <h2>Caso real</h2>
           <p class="intro">Una pyme con equipo comercial propio. Mantenemos su nombre en confidencialidad.</p>
           <div class="case">
@@ -162,27 +224,13 @@
               <h3>¿Tu empresa es la siguiente?</h3>
               <p>Si tu equipo comercial pierde tiempo buscando datos, esperando precios o recordando conversaciones, hablemos.</p>
             </div>
-            <a class="btn" href="#contact">Cuéntanos tu caso</a>
+            <a class="btn" href="#contact">Pide tu diagnóstico gratuito</a>
           </div>
         </div>
       </section>
-      <section class="section section-dark" id="about">
-        <div class="wrap about">
-          <div>
-            <h2>Quiénes somos</h2>
-            <p>The Solid Chain es una consultora fundada por Roberto Cano, ingeniero informático con más de 20 años de experiencia en sistemas donde fallar no es una opción: radar de vigilancia aérea, streaming y protección de contenidos, videojuegos con millones de usuarios y tecnología financiera.</p>
-            <p>Esa experiencia la ponemos ahora al servicio de pymes que quieren usar sus datos y la IA con sentido común: soluciones sólidas, que respetan la privacidad y se adaptan a cada negocio.</p>
-          </div>
-          <aside class="founder">
-            <img src="assets/tsc-logo.svg" alt="" width="72" height="72" />
-            <p class="founder-name">Roberto Cano</p>
-            <p class="founder-role">Fundador</p>
-            <a href="https://robertocano.es">Conoce a Roberto en robertocano.es →</a>
-          </aside>
-        </div>
-      </section>
-      <section class="section" id="faq">
+      <section class="section section-alt" id="faq">
         <div class="wrap narrow">
+          <p class="kicker">// preguntas</p>
           <h2>Preguntas frecuentes</h2>
           <details>
             <summary>¿Cuánto cuesta un proyecto?</summary>
@@ -208,6 +256,7 @@
       </section>
       <section class="section contact" id="contact">
         <div class="wrap narrow">
+          <p class="kicker">// hablemos</p>
           <h2>Hablemos de tu empresa</h2>
           <p class="intro">Escríbenos contando brevemente a qué te dedicas y qué te gustaría mejorar. Te respondemos en menos de 48 horas laborables.</p>
           <p class="actions">
