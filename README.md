@@ -1,9 +1,7 @@
-# thesolidchain.com
+# robertocano.es
 
-Website for The Solid Chain — a static site (plain HTML/CSS/JS, no framework),
-hosted on GitHub Pages at **https://thesolidchain.com**.
-
-> 🚧 Placeholder — content coming soon.
+Personal portfolio of Roberto Cano — a static site (plain HTML/CSS/JS, no framework),
+hosted on GitHub Pages at **https://robertocano.es**.
 
 ## Development
 

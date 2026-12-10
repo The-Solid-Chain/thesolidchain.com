@@ -1,42 +1,42 @@
 # Deployment & DNS
 
-How `thesolidchain.com` is hosted, and how to fix the things that go wrong.
+How `robertocano.es` is hosted, and how to fix the things that go wrong.
 
 ## Overview
 
-- **Host:** GitHub Pages, served from this repo (`robercano/thesolidchain.com`).
+- **Host:** GitHub Pages, served from this repo (`robercano/robertocano.es`).
 - **Deploy method:** GitHub Actions (`.github/workflows/pages.yml`), **not** classic
   branch-deploy. The site lives in `site/`, and classic Pages only serves from repo
   root or `/docs`, so we upload `site/` as a Pages artifact instead.
-- **Custom domain:** `thesolidchain.com` (apex), set via `site/CNAME`. That file is
+- **Custom domain:** `robertocano.es` (apex), set via `site/CNAME`. That file is
   included in the artifact, so GitHub picks up the domain on each deploy — never edit
   the domain in the Pages UI in a way that fights the `CNAME` file.
-- **DNS provider:** SiteGround (nameservers `ns1/ns2.siteground.net`).
+- **DNS provider:** wherever `robertocano.es` is registered (set the records below in its DNS panel).
 - **TLS:** GitHub provisions a free Let's Encrypt certificate automatically once DNS
   is correct. Turn on **Enforce HTTPS** after it's issued.
 
 ## Required DNS records
 
-Set these at the DNS provider (SiteGround DNS panel).
+Set these at the DNS provider of `robertocano.es`.
 
-### Apex (`thesolidchain.com`)
+### Apex (`robertocano.es`)
 
 Four A records pointing at GitHub Pages:
 
 ```
-thesolidchain.com  A  185.199.108.153
-thesolidchain.com  A  185.199.109.153
-thesolidchain.com  A  185.199.110.153
-thesolidchain.com  A  185.199.111.153
+robertocano.es  A  185.199.108.153
+robertocano.es  A  185.199.109.153
+robertocano.es  A  185.199.110.153
+robertocano.es  A  185.199.111.153
 ```
 
 Four AAAA records (IPv6) — recommended so the apex is reachable over IPv6 like `www`:
 
 ```
-thesolidchain.com  AAAA  2606:50c0:8000::153
-thesolidchain.com  AAAA  2606:50c0:8001::153
-thesolidchain.com  AAAA  2606:50c0:8002::153
-thesolidchain.com  AAAA  2606:50c0:8003::153
+robertocano.es  AAAA  2606:50c0:8000::153
+robertocano.es  AAAA  2606:50c0:8001::153
+robertocano.es  AAAA  2606:50c0:8002::153
+robertocano.es  AAAA  2606:50c0:8003::153
 ```
 
 > The apex must use A/AAAA records, **not** a CNAME — CNAME on a zone apex is invalid.
@@ -46,7 +46,7 @@ thesolidchain.com  AAAA  2606:50c0:8003::153
 A single CNAME to the GitHub Pages host:
 
 ```
-www.thesolidchain.com  CNAME  robercano.github.io
+www.robertocano.es  CNAME  robercano.github.io
 ```
 
 GitHub automatically redirects between apex and `www`, and its certificate covers
@@ -59,25 +59,18 @@ apex, any CA may issue — that's fine. If you ever add CAA records, they **must
 include:
 
 ```
-thesolidchain.com  CAA  0 issue "letsencrypt.org"
+robertocano.es  CAA  0 issue "letsencrypt.org"
 ```
 
 A CAA record that omits `letsencrypt.org` will silently block certificate issuance.
-
-### Leftover records (harmless)
-
-The zone still carries SiteGround-era records — an SPF `TXT` (`v=spf1 …
-dnssmarthost.net`) and an `openai-domain-verification=…` `TXT`. These are email /
-verification records and do **not** affect Pages or the certificate. Leave them
-unless you're deliberately cleaning up mail config.
 
 ## Verifying DNS without `dig`
 
 If `dig`/`nslookup` aren't installed, query Google's public resolver directly:
 
 ```bash
-getent hosts thesolidchain.com          # apex A records
-getent hosts www.thesolidchain.com       # www (shows the github.io canonical name)
+getent hosts robertocano.es          # apex A records
+getent hosts www.robertocano.es       # www (shows the github.io canonical name)
 ```
 
 For record types `getent` can't show (CAA, AAAA, TXT), a small raw-DNS script against
@@ -95,8 +88,8 @@ failure, and doesn't retry on its own.
 Fix — force a retry:
 
 1. Repo **Settings → Pages**.
-2. Under **Custom domain**, delete `thesolidchain.com`, click **Save**.
-3. Wait ~1 minute, re-enter `thesolidchain.com`, **Save** again.
+2. Under **Custom domain**, delete `robertocano.es`, click **Save**.
+3. Wait ~1 minute, re-enter `robertocano.es`, **Save** again.
 4. Watch for "DNS check successful" → "Certificate is being provisioned…". It
    completes in a few minutes to ~an hour.
 5. Once issued, tick **Enforce HTTPS**.

@@ -1,7 +1,7 @@
 {
-  "name": "thesolidchain.com",
+  "name": "robertocano.es",
   "private": true,
-  "description": "Website for The Solid Chain — plain HTML/CSS/JS, pnpm for dev tooling",
+  "description": "Personal portfolio of Roberto Cano — plain HTML/CSS/JS, pnpm for dev tooling",
   "packageManager": "pnpm@10.34.4",
   "scripts": {
     "build": "node site/build.js",

@@ -2,7 +2,7 @@
   "_README": "PROJECT ADAPTER. This is the ONLY file you must fill in per project. The generic agents/hooks read it. Leave a value as an empty string to mark a gate 'not configured' (it will be skipped, not failed).",
 
   "project": {
-    "name": "thesolidchain.com",
+    "name": "robertocano.es",
     "language": "HTML/CSS/JavaScript",
     "packageManager": "pnpm"
   },
@@ -11,7 +11,7 @@
     {
       "name": "site",
       "path": "site",
-      "description": "HTML pages, CSS, and client-side JS for thesolidchain.com. Workers assigned to this module must not edit outside site/.",
+      "description": "HTML pages, CSS, and client-side JS for robertocano.es. Workers assigned to this module must not edit outside site/.",
       "owner": ""
     },
     {

@@ -1,7 +1,8 @@
-# thesolidchain.com
+# robertocano.es
 
 ## What this project is
-The public website for The Solid Chain — a static marketing/landing site built with plain HTML, CSS, and
+The personal portfolio of Roberto Cano (migrated as-is from thesolidchain.com, which will host a new SME
+consultancy site) — a static site built with plain HTML, CSS, and
 JavaScript (no framework). Served as static files. Page content is generated from JSON by a tiny
 zero-dependency Node script (owner-approved decision, issue #1) — see "Content flow" below.
 
