@@ -1,9 +1,9 @@
 # thesolidchain.com
 
-Website for The Solid Chain — a static site (plain HTML/CSS/JS, no framework),
+Website for The Solid Chain, a software consultancy for SMEs (pymes) — a static site (plain HTML/CSS/JS, no framework),
 hosted on GitHub Pages at **https://thesolidchain.com**.
 
-> 🚧 Placeholder — content coming soon.
+> The founder's personal portfolio now lives at https://robertocano.es (repo `robercano/robertocano.es`).
 
 ## Development
 

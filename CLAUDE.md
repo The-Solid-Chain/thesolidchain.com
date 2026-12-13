@@ -15,13 +15,14 @@ zero-dependency Node script (owner-approved decision, issue #1) — see "Content
   - `docs/` — project documentation
 
 ## Content flow (owner-approved build step, issue #1)
-- `site/content.json` is the single source of truth for ALL page content (profile, metrics, experience,
-  skills, socials, CV, products/subdomains).
-- `site/build.js` (plain Node, zero npm dependencies) reads it and regenerates `site/index.html`.
+- `site/content.json` is the single source of truth for ALL page content (hero, services, process, case study,
+  about, FAQ, contact) in every language.
+- `site/build.js` (plain Node, zero npm dependencies) reads it and regenerates one page per language:
+  `site/index.html` (Spanish, default), `site/ca/index.html` (Catalan) and `site/en/index.html` (English).
+  Shared values live under `shared`, translated copy under `i18n.<lang>`.
 - Editing flow: edit `site/content.json` → `pnpm run build` → commit **both** JSON and generated HTML.
-  Never hand-edit `site/index.html`. The `build` gate enforces the committed HTML is up to date
-  (`pnpm run build && git diff --exit-code site/index.html`).
-- A product goes live by flipping its `status` from `provisioning` to `live` in `content.json` — no HTML edits.
+  Never hand-edit the generated HTML. The `build` gate enforces the committed HTML is up to date
+  (`pnpm run build && git diff --exit-code site/`). Styles live in the hand-written `site/styles.css`.
 
 ## Conventions
 - Code style: Prettier formats `site/` and `docs/` (`pnpm run format`); `pnpm run lint` checks formatting
@@ -54,4 +55,4 @@ pr-per-agent — base branch `main`. (Mirror in `gates.json` → `merge`.)
   — they're sandbox masks, not your changes.
 - Don't add a framework or bundler without an explicit owner decision — the only approved build step is the
   zero-dependency `site/build.js` content generator (owner decision, issue #1).
-- Don't hand-edit `site/index.html` — it is generated from `site/content.json` by `pnpm run build`.
+- Don't hand-edit `site/index.html`, `site/ca/` or `site/en/` — they are generated from `site/content.json` by `pnpm run build`.
