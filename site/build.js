@@ -83,7 +83,7 @@ ${indent(langs, 6)}
 </header>`;
 }
 
-function renderChat(t, shared) {
+function renderChat(t, shared, root) {
   const c = t.chat;
   const rows = shared.chatRows
     .map(
@@ -115,13 +115,13 @@ ${indent(rows, 12)}
     <figcaption>ⓘ ${esc(c.note)}</figcaption>
   </figure>
   <a class="chip" href="#about">
-    <span class="avatar" aria-hidden="true">${esc(shared.founder.initials)}</span>
+    <img class="avatar" src="${root}${esc(shared.founder.avatar)}" alt="" width="54" height="54" />
     <span><b>${esc(shared.founder.name)}</b>${esc(t.chip)}</span>
   </a>
 </div>`;
 }
 
-function renderHero(t, shared) {
+function renderHero(t, shared, root) {
   const [a, b, c] = t.hero.title;
   const stats = t.stats
     .map(
@@ -142,7 +142,7 @@ function renderHero(t, shared) {
         <a class="btn btn-ghost" href="#case">${esc(t.hero.secondary)} →</a>
       </p>
     </div>
-${indent(renderChat(t, shared), 4)}
+${indent(renderChat(t, shared, root), 4)}
   </div>
   <div class="wrap">
     <ul class="stats">
@@ -152,13 +152,13 @@ ${indent(stats, 6)}
 </section>`;
 }
 
-function renderAbout(t, shared) {
+function renderAbout(t, shared, root) {
   const a = t.about;
   const badges = a.badges.map((x) => `<li>${esc(x)}</li>`).join("\n");
   return `<section class="section" id="about">
   <div class="wrap about">
     <div class="photo">
-      <span class="initials" aria-hidden="true">${esc(shared.founder.initials)}</span>
+      <img src="${root}${esc(shared.founder.photo)}" srcset="${root}${esc(shared.founder.photo)} 720w, ${root}${esc(shared.founder.photo2x)} 1440w" sizes="(max-width: 860px) 90vw, 480px" alt="${esc(a.photoAlt)}" width="720" height="900" loading="lazy" />
       <p class="sig"><b>${esc(shared.founder.name)}</b> · <span>${esc(a.founderRole)}</span><br />${esc(a.founderSub)}</p>
     </div>
     <div>
@@ -322,14 +322,16 @@ function render(content, lang) {
   const body = [
     `<div class="top">`,
     indent(
-      [renderHeader(t, shared, lang, root), renderHero(t, shared)].join("\n"),
+      [renderHeader(t, shared, lang, root), renderHero(t, shared, root)].join(
+        "\n",
+      ),
       2,
     ),
     `</div>`,
     `<main>`,
     indent(
       [
-        renderAbout(t, shared),
+        renderAbout(t, shared, root),
         renderServices(t),
         renderProcess(t),
         renderCase(t),

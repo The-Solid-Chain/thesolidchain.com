@@ -433,14 +433,11 @@ h1 span {
 }
 
 .avatar {
-  display: grid;
-  place-items: center;
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 3px solid var(--ink);
-  background: linear-gradient(135deg, var(--accent), #ffcf7a);
-  font-weight: 900;
+  border: 3px solid var(--accent);
+  object-fit: cover;
 }
 
 /* Stats */
@@ -515,17 +512,17 @@ h1 span {
 
 .photo {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 340px;
+  max-width: 480px;
   border-radius: 28px;
-  background: linear-gradient(160deg, var(--accent), #ffcf7a);
+  background: var(--accent);
+  box-shadow: 10px 10px 0 var(--accent);
 }
 
-.initials {
-  font-size: 5rem;
-  font-weight: 900;
-  color: var(--espresso);
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
 }
 
 .sig {
