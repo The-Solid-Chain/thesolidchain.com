@@ -155,6 +155,12 @@ ${indent(stats, 6)}
 function renderAbout(t, shared, root) {
   const a = t.about;
   const badges = a.badges.map((x) => `<li>${esc(x)}</li>`).join("\n");
+  const profiles = shared.founder.profiles
+    .map((x) => `<a class="pill" href="${esc(x.url)}">${esc(x.label)}</a>`)
+    .concat([
+      `<a class="pill pill-cv" href="${esc(shared.founder.cv)}">⬇ ${esc(a.cvLabel)}</a>`,
+    ])
+    .join("\n");
   return `<section class="section" id="about">
   <div class="wrap about">
     <div class="photo">
@@ -168,6 +174,9 @@ function renderAbout(t, shared, root) {
       <ul class="badges">
 ${indent(badges, 8)}
       </ul>
+      <p class="profiles">
+${indent(profiles, 8)}
+      </p>
       <p><a href="${esc(shared.founder.url)}">${esc(a.founderLabel)} →</a></p>
     </div>
   </div>

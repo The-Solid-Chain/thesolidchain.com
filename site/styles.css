@@ -566,6 +566,37 @@ h1 span {
   font-size: 0.88rem;
 }
 
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.pill:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.pill-cv {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.pill-cv:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
 /* Cards */
 .cards {
   display: grid;
