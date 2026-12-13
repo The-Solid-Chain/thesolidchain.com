@@ -9,7 +9,18 @@
       "url": "https://robertocano.es",
       "photo": "assets/roberto-cano-720.webp",
       "photo2x": "assets/roberto-cano-1440.webp",
-      "avatar": "assets/roberto-cano-avatar.webp"
+      "avatar": "assets/roberto-cano-avatar.webp",
+      "profiles": [
+        {
+          "label": "LinkedIn",
+          "url": "https://linkedin.com/in/robertocano"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/robercano"
+        }
+      ],
+      "cv": "https://robertocano.es/cv/RobertoCano-TheSolidChain-CurriculumVitae.pdf"
     },
     "socials": [
       {
@@ -146,7 +157,8 @@
         "founderRole": "Fundador",
         "founderSub": "Ingeniero informático, UAM",
         "founderLabel": "Más sobre mí en robertocano.es",
-        "photoAlt": "Roberto Cano, fundador de The Solid Chain"
+        "photoAlt": "Roberto Cano, fundador de The Solid Chain",
+        "cvLabel": "Descargar CV (PDF)"
       },
       "faq": {
         "title": "Preguntas frecuentes",
@@ -336,7 +348,8 @@
         "founderRole": "Fundador",
         "founderSub": "Enginyer informàtic, UAM",
         "founderLabel": "Més sobre mi a robertocano.es",
-        "photoAlt": "Roberto Cano, fundador de The Solid Chain"
+        "photoAlt": "Roberto Cano, fundador de The Solid Chain",
+        "cvLabel": "Descarregar CV (PDF)"
       },
       "faq": {
         "title": "Preguntes freqüents",
@@ -526,7 +539,8 @@
         "founderRole": "Founder",
         "founderSub": "Computer engineer, UAM",
         "founderLabel": "More about me at robertocano.es",
-        "photoAlt": "Roberto Cano, founder of The Solid Chain"
+        "photoAlt": "Roberto Cano, founder of The Solid Chain",
+        "cvLabel": "Download CV (PDF)"
       },
       "faq": {
         "title": "Frequently asked questions",
