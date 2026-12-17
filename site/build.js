@@ -69,7 +69,7 @@ function renderHeader(t, shared, lang, root) {
     .join("\n");
   return `<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top"><img src="${root}assets/tsc-logo.svg" alt="" width="44" height="44" /><span>The Solid Chain</span></a>
+    <a class="brand" href="#top"><img src="${root}assets/tsc-logo.svg" alt="" width="48" height="48" /><span>The Solid Chain</span></a>
     <nav class="main-nav" aria-label="Menu">
       <ul>
 ${indent(links, 8)}
